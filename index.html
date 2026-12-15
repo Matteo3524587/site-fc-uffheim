@@ -431,7 +431,7 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 #galB{margin-top:18px}
 .ba2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .ba2 figure{margin:0}
-.ba2 figcaption{font:700 20px/1.2 "Barlow Condensed",sans-serif;color:#432666;margin-bottom:8px}
+.ba2 figcaption{display:inline-block;background:#432666;color:#fff;padding:5px 14px;border-radius:999px;letter-spacing:.02em;font:700 20px/1.2 "Barlow Condensed",sans-serif;margin-bottom:8px}
 .ba2 .ba{max-width:none;margin:0}
 .hreel-wrap{position:relative;margin-top:20px}
 .hreel-wrap::before,.hreel-wrap::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
@@ -501,9 +501,30 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 .ct2-btn:focus-visible,.ct2-link:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
 .ct2-link{margin-top:auto;padding-top:16px;color:#d9c8f5!important;font-weight:600}
 @media(max-width:760px){.ct2{grid-template-columns:minmax(0,1fr)}}
+
+/* accueil (version C retenue le 15/12) */
+.hb-club{font:700 clamp(24px,2.6vw,32px)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:12px 0 6px}
+.slider h1.hb-t{font-size:clamp(46px,7.4vw,100px);line-height:.92;max-width:15ch;color:#fff}
+body.hB .sl-in{padding-top:clamp(40px,6vw,80px)}
+body.hB .sl-logo{width:clamp(60px,7vw,88px);margin-bottom:8px}
+body.hB .slider .slog{margin-bottom:0}
+.hb-sub{font-size:clamp(18px,1.8vw,22px);color:#fff;max-width:52ch;margin-top:18px;font-weight:500}
+
+/* version C : tout centré */
+body.hC .slider{align-items:center}
+body.hC .sl-in{text-align:center;padding-top:clamp(40px,6vw,70px);display:flex;flex-direction:column;align-items:center}
+body.hC .sl-logo{width:clamp(84px,10vw,128px);margin:0 auto 10px}
+body.hC .hb{display:flex;flex-direction:column;align-items:center}
+body.hC .hb-club{order:-1;margin:0 0 4px}
+body.hC .slider h1.hb-t{max-width:none;font-size:clamp(46px,8.4vw,120px)}
+body.hC .hb-t::after{content:"";display:block;width:90px;height:5px;border-radius:3px;background:#d9c8f5;margin:18px auto 0}
+body.hC .hb-sub{margin:16px auto 0;max-width:56ch}
+body.hC .hb .btns{justify-content:center}
+body.hC .sl-foot{width:100%;text-align:left}
+@media(max-width:600px){body.hC .slider h1.hb-t{font-size:clamp(40px,12vw,60px)}}
 </style>
 </head>
-<body class="dtB">
+<body class="dtB hB hC">
 
 <div class="draft">Version de travail, à valider par le club. Les éléments marqués <span class="hyp">Hypothèse</span> sont à confirmer.</div>
 
@@ -531,17 +552,14 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
   <div class="sl-in">
     <img class="sl-logo" src="img/logo.png" alt="Logo du FC Uffheim" width="400" height="464">
     <p class="slog">Tous unis sous les mêmes couleurs</p>
-    <h1>FC Uffheim</h1>
-    <p class="sl-txt">Un club de village, trois équipes seniors, des jeunes formés avec l'EJPS, et un nouveau projet : un terrain synthétique de foot à 5 pour jouer toute l'année.</p>
-    <div class="sl-kpis">
-      <div><strong data-count="3">3</strong><span>équipes seniors</span></div>
-      <div><strong>X</strong><span>équipes de jeunes <span class="hyp">À compléter</span></span></div>
-      <div><strong data-count="300">300</strong><span>licenciés</span></div>
-      <div class="pj"><strong>1 projet</strong><span>un terrain synthétique de foot à 5</span></div>
-    </div>
-    <div class="btns">
-      <a class="btn a" href="#projet">Découvrir le projet</a>
-      <a class="btn g" href="#contact">Soutenir le club</a>
+    <div class="hb">
+      <p class="hb-club">FC Uffheim</p>
+      <h1 class="hb-t">Projet de terrain synthétique</h1>
+      <p class="hb-sub">Le FC Uffheim souhaite construire un terrain de foot à 5 synthétique et éclairé, devant son club-house. Ce site présente le projet et cherche des partenaires pour le financer.</p>
+      <div class="btns">
+        <a class="btn a" href="#projet">Découvrir le projet</a>
+        <a class="btn g" href="#contact">Soutenir le projet</a>
+      </div>
     </div>
     <div class="sl-foot">
       <span id="slcap">L'équipe 1 du FC Uffheim · Photo : Philippe Bergdolt</span>
@@ -585,7 +603,7 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
         <li><b>1949</b><span>Le club devient l'AS Uffheim</span></li>
         <li><b>1954</b><span>Mise en sommeil du club</span></li>
         <li><b>1971</b><span>Renaissance sous le nom de FC Uffheim</span></li>
-        <li class="star"><b>2012</b><span>Champion d'Alsace de Division 1, honoré par la commune</span></li>
+        <li class="star"><b>2012</b><span>Champion d'Alsace de Division 1</span></li>
         <li><b>2022</b><span>Le club fête les 50 ans de sa renaissance</span></li>
       </ol>
     </div>
@@ -599,9 +617,8 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
     <h2>Un terrain synthétique au cœur d'Uffheim</h2>
     <p>Le FC Uffheim porte le projet d'un terrain de foot à 5 à côté de son club-house. S'il voit le jour grâce à ses partenaires, ce sera un nouvel outil pour ses 300 licenciés, des pitchouns aux seniors.</p>
     <div class="stats">
-      <div><strong>540 m²</strong><p><b>de gazon synthétique</b>Pas de boue, pas de terrain fermé : de quoi jouer 12 mois sur 12, même après la pluie.</p></div>
+      <div><strong>540 m²</strong><p><b>de gazon synthétique</b>Pas de boue, pas de terrain impraticable : de quoi jouer 12 mois sur 12, même après la pluie.</p></div>
       <div><strong>6 mâts LED</strong><p><b>pour jouer le soir</b>Des entraînements et des matchs possibles après l'école ou le travail, même quand la nuit tombe à 17 h en hiver.</p></div>
-      <div><strong>10 ans</strong><p><b>de garantie</b>Sur la structure en acier galvanisé : un équipement fait pour durer.</p></div>
     </div>
     <div class="btns">
       <a class="btn a" href="#detail">Découvrir le terrain</a>
@@ -621,9 +638,9 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
     <h2>Pourquoi ce terrain</h2>
     <p class="lead">Un équipement compact, utilisable en soirée et par tous les temps, au service de tous les licenciés du club.</p>
     <div class="why">
-      <div><h3>Les jeunes</h3><p>Un espace sûr et adapté pour les entraînements techniques des catégories jeunes, toute l'année.</p></div>
-      <div><h3>Toute l'année</h3><p>Le gazon synthétique et l'éclairage LED permettent de jouer l'hiver et en soirée, quand les terrains en herbe sont fermés.</p></div>
       <div><h3>Les seniors</h3><p>De meilleures conditions d'entraînement pour les trois équipes, et pour l'équipe 1 qui vise le Régional 3.</p></div>
+      <div><h3>Les jeunes</h3><p>Un espace sûr et adapté pour les entraînements techniques des catégories jeunes, toute l'année.</p></div>
+      <div><h3>Toute l'année</h3><p>Le gazon synthétique et l'éclairage LED permettent de jouer l'hiver et en soirée, quand les terrains en herbe sont impraticables.</p></div>
       <div><h3>Le club</h3><p>Une nouvelle activité (foot à 5, tournois, événements) qui fait vivre le FC Uffheim et attire de nouveaux licenciés.</p></div>
     </div>
   </div>
@@ -793,6 +810,7 @@ const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle(
 const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>show(cur+1),6000)};
 [...dots.children].forEach((b,k)=>b.onclick=()=>{show(k);auto()});
 auto();
+show(2);
 
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -871,11 +889,11 @@ const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runG(
 const imgs=[
  ['visuel1','Photomontage côté club-house, sur le site d\'Uffheim'],
  ['visuel2','Photomontage le long du chemin, avec les mâts d\'éclairage'],
- ['nuit','Simulation de nuit : les 6 mâts LED éclairent tout le terrain (décor non contractuel)'],
- ['dessus-nuit','Vue de dessus de nuit : surface de jeu, surfaces de but et ligne médiane'],
  ['3d-iso','Rendu 3D : frontons de 6 m derrière les buts, palissades sur les côtés'],
+ ['3d-cote','Rendu 3D de côté avec la porte d\'accès PMR'],
+ ['dessus-nuit','Vue de dessus de nuit : surface de jeu, surfaces de but et ligne médiane'],
  ['nuit-pano','Simulation panoramique de nuit (décor non contractuel)'],
- ['3d-cote','Rendu 3D de côté avec la porte d\'accès PMR']
+ ['nuit','Simulation de nuit : les 6 mâts LED éclairent tout le terrain (décor non contractuel)']
 ];
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');let lbF=null;
 const lbClose=()=>{lb.hidden=true;lbi.src='';lbF&&lbF.focus()};

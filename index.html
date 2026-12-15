@@ -483,6 +483,36 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 .sc-link:hover{color:#2e1a49}
 .sc-link:focus-visible{outline:2px solid #432666;outline-offset:2px;border-radius:3px}
 @media(max-width:760px){.specg{grid-template-columns:minmax(0,1fr)}}
+
+/* soutenir le projet : don + partenaire */
+.ct2-wrap{grid-column:1/-1}
+.ct2-lead{max-width:62ch;font-size:18px;margin:6px 0 0}
+.ct2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px;align-items:stretch}
+.ct2>div{border-radius:16px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column}
+.ct2 h3{font-size:clamp(28px,3vw,36px);margin:2px 0 8px}
+.ct2-k{font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.ct2-don{background:#d9c8f5;color:#2e1a49}
+.ct2-don h3{color:#2e1a49}.ct2-don p{color:#2e1a49!important}.ct2-don .ct2-k{color:#432666!important}
+.ct2-amt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.ct2-amt span{background:#432666;color:#fff;border-radius:99px;padding:8px 16px;font:700 18px "Barlow Condensed",sans-serif}
+.ct2-don .gauge .g-top strong{color:#432666}.ct2-don .gauge .g-top span{color:#2e1a49}
+.ct2-don .g-bar{background:#fff}.ct2-don .g-bar i{background:linear-gradient(90deg,#8c7ea2,#432666)}
+.ct2-ha{display:flex;align-items:center;gap:14px;margin-top:16px;background:#fff;color:#2e1a49!important;border-radius:14px;padding:14px 16px;text-decoration:none;box-shadow:0 4px 14px rgba(46,26,73,.15);min-height:44px}
+.ct2-ha:hover{box-shadow:0 0 0 3px #432666}
+.ct2-ha:focus-visible{outline:3px solid #432666;outline-offset:3px}
+.ha-mark{flex:0 0 44px;height:44px;border-radius:12px;background:#432666;color:#fff;display:grid;place-items:center;font-size:22px}
+.ha-mark img{width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff}
+.ha-txt{flex:1;min-width:0}.ha-txt b{display:block;font-size:17px}.ha-txt em{display:block;font-style:normal;font-size:13px;color:#432666;text-decoration:underline;overflow-wrap:anywhere}
+.ha-go{font-size:22px;font-weight:700}
+.ha-note{font-size:13px;margin:8px 0 0}
+.ct2-pro{background:#432666;color:#fff;box-shadow:inset 0 0 0 2px #8c7ea2}
+.ct2-pro h3{color:#fff}.ct2-pro .ct2-k{color:#d9c8f5!important}.ct2-pro p{color:#fff!important}
+.ct2-who{margin:6px 0 14px}.ct2-who b{display:block;font:700 26px "Barlow Condensed",sans-serif}.ct2-who span{color:#d9c8f5}
+.ct2-btn{display:flex;align-items:center;gap:10px;background:#fff;color:#2e1a49!important;border-radius:12px;padding:12px 16px;font-weight:700;font-size:17px;text-decoration:none;margin-top:10px;min-height:44px}
+.ct2-btn:hover{background:#d9c8f5}
+.ct2-btn:focus-visible,.ct2-link:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+.ct2-link{margin-top:auto;padding-top:16px;color:#d9c8f5!important;font-weight:600}
+@media(max-width:760px){.ct2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="dtB">
@@ -733,22 +763,33 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 
 <section class="band contact" id="contact">
   <div class="in">
-    <div>
-      <h2>Devenons partenaires</h2>
-      <p>Vous souhaitez soutenir le projet, réserver un emplacement ou simplement en savoir plus ? Contactez le responsable du projet au FC Uffheim, nous vous présenterons le terrain et les offres sur place.</p>
-      <div class="support">
-        <h3>Habitant, supporter ? Soutenez le projet</h3>
-        <p style="margin:0">Chaque don compte, même petit. Une cagnotte en ligne sera ouverte pour financer le terrain.</p>
-        <div class="gauge"><div class="g-top"><strong id="gnow">0 €</strong><span>collectés sur <b id="gobj"></b></span></div><div class="g-bar"><i id="gbar"></i></div><p class="g-note"><span class="hyp">Montant d'exemple</span> à mettre à jour par le club.</p></div>
-        <div class="hello">Module de don HelloAsso intégré ici dès que la cagnotte est créée.</div>
+    <div class="ct2-wrap">
+      <h2>Soutenir le projet</h2>
+      <p class="ct2-lead">Deux façons d'aider le FC Uffheim : un petit don en ligne, ou un vrai partenariat pour les entreprises.</p>
+      <div class="ct2">
+        <div class="ct2-don">
+          <p class="ct2-k">Vous êtes habitant, supporter ou parent ?</p>
+          <h3>Faites un don</h3>
+          <p>10 €, 20 €, 50 € : chaque don, même petit, aide à financer le terrain. Le don se fait en ligne, en toute sécurité, via HelloAsso.</p>
+          <div class="ct2-amt" aria-label="Montants proposés"><span>10 €</span><span>20 €</span><span>50 €</span><span>Montant libre</span></div>
+          <div class="gauge"><div class="g-top"><strong class="g-now">0 €</strong><span>collectés sur <b class="g-obj"></b></span></div><div class="g-bar"><i></i></div><p class="g-note"><span class="hyp">Montant d'exemple</span> à mettre à jour par le club.</p></div>
+          <a class="ct2-ha" id="halink" href="#" target="_blank" rel="noopener">
+            <span class="ha-mark" aria-hidden="true">♥</span>
+            <span class="ha-txt"><b>Faire un don sur HelloAsso</b><em id="haurl">helloasso.com/associations/fc-uffheim</em></span>
+            <span class="ha-go" aria-hidden="true">→</span>
+          </a>
+          <p class="ha-note" id="hanote"><span class="hyp">Lien d'exemple</span> La cagnotte n'est pas encore ouverte.</p>
+        </div>
+        <div class="ct2-pro">
+          <p class="ct2-k">Vous êtes une entreprise ?</p>
+          <h3>Devenez partenaire</h3>
+          <p>Vous voulez faire connaître votre société sur le terrain, réserver un ou plusieurs panneaux, ou participer au financement du projet ? Contactez directement :</p>
+          <div class="ct2-who"><b>Rémi Muller</b><span>Vice-président du FC Uffheim</span></div>
+          <a class="ct2-btn" href="tel:+33684569546"><span aria-hidden="true">☎</span> 06 84 56 95 46</a>
+          <a class="ct2-btn" href="mailto:re.muller@sfr.fr"><span aria-hidden="true">✉</span> re.muller@sfr.fr</a>
+          <a class="ct2-link" href="#partenaires">Voir les emplacements et les offres ↑</a>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <dl>
-        <dt>Contact</dt><dd>Rémi Muller<br><span style="font-weight:400;color:#524a5e">Vice-président du FC Uffheim, responsable du projet</span></dd>
-        <dt>Téléphone</dt><dd><a href="tel:+33684569546">06 84 56 95 46</a></dd>
-        <dt>E-mail</dt><dd><a href="mailto:re.muller@sfr.fr">re.muller@sfr.fr</a></dd>
-      </dl>
     </div>
   </div>
 </section>
@@ -837,12 +878,14 @@ const initBA=ba=>{const r=ba.querySelector('input'),bf=ba.querySelector('.ba-bef
  bz.onclick=()=>{if(bd){close();return}bd=document.createElement('div');bd.className='ba-bd';bd.onclick=close;document.body.appendChild(bd);ba.classList.add('big');bz.textContent='×';bz.setAttribute('aria-label','Fermer')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bd)close()})};
 document.querySelectorAll('.ba').forEach(initBA);
+/* cagnotte HelloAsso : coller ici le lien de la cagnotte quand elle est ouverte */
+const HELLOASSO_URL='';
+{const l=document.getElementById('halink');if(HELLOASSO_URL){l.href=HELLOASSO_URL;document.getElementById('haurl').textContent=HELLOASSO_URL.replace(/^https?:\/\/(www\.)?/,'');document.getElementById('hanote').hidden=true}else l.addEventListener('click',e=>e.preventDefault())}
 /* collecte : mettre à jour ces deux montants */
 const COLLECTE=32000, OBJECTIF=94760;
-document.getElementById('gobj').textContent=OBJECTIF.toLocaleString('fr-FR')+' €';
-const gn=document.getElementById('gnow');
-const runG=()=>{document.getElementById('gbar').style.width=Math.min(100,COLLECTE/OBJECTIF*100)+'%';if(RM){gn.textContent=COLLECTE.toLocaleString('fr-FR')+' €';return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);gn.textContent=Math.round(COLLECTE*(1-(1-k)**3)).toLocaleString('fr-FR')+' €';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const gio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){runG();gio.disconnect()}},{threshold:.4});gio.observe(document.querySelector('.gauge'));
+document.querySelectorAll('.g-obj').forEach(e=>e.textContent=OBJECTIF.toLocaleString('fr-FR')+' €');
+const runG=gz=>{if(gz.dataset.done)return;gz.dataset.done=1;const gn=gz.querySelector('.g-now');gz.querySelector('.g-bar i').style.width=Math.min(100,COLLECTE/OBJECTIF*100)+'%';if(RM){gn.textContent=COLLECTE.toLocaleString('fr-FR')+' €';return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);gn.textContent=Math.round(COLLECTE*(1-(1-k)**3)).toLocaleString('fr-FR')+' €';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runG(e.target);gio.unobserve(e.target)}}),{threshold:.4});document.querySelectorAll('.gauge').forEach(g=>gio.observe(g));
 
 const imgs=[
  ['visuel1','Photomontage côté club-house, sur le site d\'Uffheim'],

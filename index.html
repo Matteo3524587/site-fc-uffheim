@@ -504,7 +504,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="gal-head">
       <div>
         <h2>Le terrain en images</h2>
-        <p class="lead" style="margin:0">Photomontages sur le site d'Uffheim et simulations 3D du fournisseur.</p>
+        <p class="lead" style="margin:0">Retrouvez ici toutes les images du projet en détail : cliquez sur une photo pour l'agrandir.</p>
       </div>
       <div class="ctl">
         <button type="button" id="prev" aria-label="Image précédente">‹</button>
@@ -520,7 +520,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="top">
       <div>
         <p class="kick">Le terrain en détail</p>
-        <h2>Un terrain synthétique au cœur d'Uffheim</h2>
+        <h2>Le terrain, élément par élément</h2>
       </div>
     </div>
     <figure class="rig" id="rig">
@@ -528,17 +528,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </figure>
     <p class="hint">Cliquez sur un numéro pour découvrir chaque élément du terrain.</p>
     <ol class="keys" id="keys"></ol>
-    <div class="ba-wrap">
-      <h3>Avant, après</h3>
-      <p>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
-      <div class="ba" id="ba">
-        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
-        <div class="ba-before" id="babefore"><div><b>Photo actuelle de l'emplacement</b><span>à fournir par le club : même point de vue que le photomontage</span></div></div>
-        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
-        <div class="ba-bar" id="babar"><i></i></div>
-        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
-      </div>
-    </div>
   </div>
 </section>
 
@@ -559,6 +548,19 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </ul>
     </div>
     <img src="img/3d-iso.jpg" alt="Rendu 3D en perspective du terrain de foot à 5 avec ses filets, ses buts et ses six mâts d'éclairage">
+  </div>
+  <div class="in">
+    <div class="ba-wrap">
+      <h3>Avant, après</h3>
+      <p>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
+      <div class="ba" id="ba">
+        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
+        <div class="ba-before" id="babefore"><div><b>Photo actuelle de l'emplacement</b><span>à fournir par le club : même point de vue que le photomontage</span></div></div>
+        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
+        <div class="ba-bar" id="babar"><i></i></div>
+        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+    </div>
   </div>
 </section>
 

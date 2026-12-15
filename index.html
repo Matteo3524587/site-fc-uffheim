@@ -657,7 +657,7 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
   <figure>
     <div class="badge"><span><small>Le projet</small>pour Uffheim</span></div>
     <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain de foot à 5 devant le club-house du FC Uffheim">
-    <figcaption>Photomontage Casal Sport</figcaption>
+    <figcaption>Photomontage</figcaption>
   </figure>
 </section>
 
@@ -830,7 +830,7 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
 <script>
 {
 
-const sl=[...document.querySelectorAll('.slide')],caps=["L'équipe 1 du FC Uffheim · Photo : Philippe Bergdolt","Le projet de terrain le long du chemin, avec ses mâts d'éclairage · Photomontage Casal Sport","Le projet de terrain devant le club-house · Photomontage Casal Sport"];
+const sl=[...document.querySelectorAll('.slide')],caps=["L'équipe 1 du FC Uffheim · Photo : Philippe Bergdolt","",""];
 const dots=document.getElementById('dots');let cur=0,timer;
 dots.innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('');
 const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===cur));[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur));document.getElementById('slcap').textContent=caps[cur]};

@@ -380,6 +380,30 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:default}
 .lb .dlg-x{position:fixed;top:12px;right:12px;background:#fff;color:#2e1a49}
+
+/* galerie combinée : avant/après + images défilantes */
+.combo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:stretch}
+.combo .ba{max-width:none;margin:0}
+.combo .ba-wrap{margin:0}
+.reel{position:relative;overflow:hidden;border-radius:14px;min-height:300px}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none}
+.reel::before{top:0;background:linear-gradient(var(--panel),transparent)}
+.reel::after{bottom:0;background:linear-gradient(transparent,var(--panel))}
+.reel-track{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;gap:12px;padding-bottom:12px;animation:reelup 38s linear infinite}
+.reel:hover .reel-track,.reel:focus-within .reel-track{animation-play-state:paused}
+@keyframes reelup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.reel .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.reel .zoom{position:relative}
+.reel .zoom em{position:absolute;left:8px;right:8px;bottom:8px;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:#fff;background:rgba(46,26,73,.8);padding:4px 8px;border-radius:8px;opacity:0;transition:opacity .2s}
+.reel .zoom:hover em,.reel .zoom:focus-visible em{opacity:1}
+@media (prefers-reduced-motion:reduce){.reel{overflow-y:auto}.reel-track{position:static}.reel-track{animation:none}}
+@media (max-width:760px){.combo{grid-template-columns:1fr}.reel{min-height:0;overflow-x:auto}.reel-track{position:static;flex-direction:row;animation:none}.reel .zoom{flex:0 0 70%}.reel::before,.reel::after{display:none}.reel .zoom[aria-hidden=true]{display:none}}
+
+.ba-zoom{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font-size:20px;cursor:zoom-in;display:grid;place-items:center}
+.ba-zoom:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+.ba.big{position:fixed;z-index:66;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,calc(88vh*4/3));max-width:none;margin:0}
+.ba.big .ba-zoom{cursor:zoom-out}
+.ba-bd{position:fixed;inset:0;z-index:65;background:rgba(15,8,25,.92)}
 </style>
 </head>
 <body>
@@ -508,19 +532,27 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="visuels">
+<section class="band gal-band" id="visuels">
   <div class="in">
-    <div class="gal-head">
-      <div>
-        <h2>Le terrain en images</h2>
-        <p class="lead" style="margin:0">Retrouvez ici toutes les images du projet en détail : cliquez sur une photo pour l'agrandir.</p>
-      </div>
-      <div class="ctl">
-        <button type="button" id="prev" aria-label="Image précédente">‹</button>
-        <button type="button" id="next" aria-label="Image suivante">›</button>
+    <h2>Le terrain en images</h2>
+    <p class="lead" style="margin:0">À gauche, faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet. À droite, cliquez sur une image pour l'agrandir.</p>
+    <div class="combo">
+      <div id="comboBA">
+    <div class="ba-wrap">
+      <h3 hidden>Avant, après</h3>
+      <p hidden>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
+      <div class="ba" id="ba">
+        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
+        <div class="ba-before" id="babefore"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house"></div>
+        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
+        <div class="ba-bar" id="babar"><i></i></div>
+        <button type="button" class="ba-zoom" id="bazoom" aria-label="Agrandir l'avant/après">⤢</button>
+        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
       </div>
     </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Galerie d'images du terrain"></div>
+      </div>
+      <div class="reel" id="reel" aria-label="Images du projet"><div class="reel-track" id="reelTrack"></div></div>
+    </div>
   </div>
 </section>
 
@@ -557,19 +589,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </ul>
     </div>
     <img src="img/3d-iso.jpg" alt="Rendu 3D en perspective du terrain de foot à 5 avec ses filets, ses buts et ses six mâts d'éclairage">
-  </div>
-  <div class="in">
-    <div class="ba-wrap">
-      <h3>Avant, après</h3>
-      <p>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
-      <div class="ba" id="ba">
-        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
-        <div class="ba-before" id="babefore"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house"></div>
-        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
-        <div class="ba-bar" id="babar"><i></i></div>
-        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
-      </div>
-    </div>
   </div>
 </section>
 
@@ -743,6 +762,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD(
 const br=document.getElementById('barange');
 const setBA=v=>{document.getElementById('babefore').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.getElementById('babar').style.left=v+'%'};
 br.oninput=()=>setBA(+br.value);setBA(50);
+/* avant/après en grand */
+(()=>{const ba=document.getElementById('ba'),bz=document.getElementById('bazoom');let bd=null;
+const close=()=>{ba.classList.remove('big');bd&&bd.remove();bd=null;bz.textContent='⤢';bz.setAttribute('aria-label',"Agrandir l'avant/après")};
+bz.onclick=()=>{if(bd){close();return}bd=document.createElement('div');bd.className='ba-bd';bd.onclick=close;document.body.appendChild(bd);ba.classList.add('big');bz.textContent='×';bz.setAttribute('aria-label','Fermer')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bd)close()});})();
+
 
 /* collecte : mettre à jour ces deux montants */
 const COLLECTE=32000, OBJECTIF=94760;
@@ -760,18 +785,18 @@ const imgs=[
  ['nuit-pano','Simulation panoramique de nuit (décor non contractuel)'],
  ['3d-cote','Rendu 3D de côté avec la porte d\'accès PMR']
 ];
-const g=document.getElementById('gal');
-g.innerHTML=imgs.map(([f,c])=>`<figure><button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"></button><figcaption>${c}</figcaption></figure>`).join('');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');let lbF=null;
 const lbClose=()=>{lb.hidden=true;lbi.src='';lbF&&lbF.focus()};
-g.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});
 document.getElementById('lbx').onclick=lbClose;
 lb.addEventListener('click',e=>{if(e.target!==lbi)lbClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbClose()});
-const step=d=>{const w=g.firstElementChild.getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+/* galerie défilante */
+(()=>{const rt=document.getElementById('reelTrack');
+const one=imgs.map(([f,c])=>`<button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"><em>${c}</em></button>`).join('');
+rt.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+rt.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});})();
+
 
 const offers=[
  {id:'n',t:'Partenaire principal',p:15000,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus un fronton complet (2 panneaux de 7 m) et la mise en avant à l\'inauguration.',c:'#d9c8f5'},

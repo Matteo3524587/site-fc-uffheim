@@ -404,9 +404,36 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ba.big{position:fixed;z-index:66;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,calc(88vh*4/3));max-width:none;margin:0}
 .ba.big .ba-zoom{cursor:zoom-out}
 .ba-bd{position:fixed;inset:0;z-index:65;background:rgba(15,8,25,.92)}
+
+/* détail : maquette 3D */
+#detail .casal{margin:14px 0 0;max-width:62ch}
+.rig-3d,.rig-ctl,.rig-card,.rig-hint{display:none}
+body.dtB #detail .hint:not(.rig-hint){display:none}
+body.dtB .rig-hint{display:block}
+body.dtB .rig{overflow:hidden;aspect-ratio:1400/857;border-radius:16px;box-shadow:0 10px 30px rgba(46,26,73,.10)}
+body.dtB .rig img{display:none}
+body.dtB .rig-3d{display:block;width:100%;height:100%;background:linear-gradient(#eef0f4,#fbfbfd);cursor:grab;border-radius:16px}
+body.dtB .rig-3d:active{cursor:grabbing}
+body.dtB .rig-ctl{display:flex;flex-direction:column;gap:6px;position:absolute;top:12px;right:12px;z-index:3}
+body.dtB .rig .pin{transform:translate(-15px,-50%);transition:opacity .25s}
+body.dtB .rig .pin.off{opacity:0;pointer-events:none}
+body.dtB .rig.zoomed .pin span{display:none}
+body.dtB .rig .pin i,body.dtB .rig .pin.you i{background:#432666;color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(67,38,102,.45)}
+body.dtB .rig .pin.on i{background:#2e1a49;color:#fff;transform:scale(1.15);box-shadow:0 0 0 4px #fff,0 0 0 9px #432666}
+body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;bottom:14px;max-width:min(420px,calc(100% - 28px));background:#432666;color:#fff;border-radius:12px;padding:14px 44px 14px 16px;box-shadow:0 8px 24px rgba(46,26,73,.18);font-size:14px;line-height:1.45;z-index:3}
+.rig-card b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;color:#fff;margin-bottom:4px}
+.rig-card p{margin:0;color:#fff}
+.rig-card [hidden]{display:none!important}
+.rig-card .btn{margin-top:10px;min-height:40px;padding:0 16px;font-size:14px;background:#fff;color:#432666}
+.rig-card .btn:hover{background:#d9c8f5}
+.rig-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#432666;font-size:18px;cursor:pointer}
+@media(max-width:760px){body.dtB .rig-card:not([hidden]){position:static;max-width:none;margin-top:10px;box-shadow:none}body.dtB .rig{overflow:visible}}
+
+.eq-ctl button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font:700 18px/1 Inter,sans-serif;cursor:pointer}
+.eq-ctl button:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
 </style>
 </head>
-<body>
+<body class="dtB">
 
 <div class="draft">Version de travail, à valider par le club. Les éléments marqués <span class="hyp">Hypothèse</span> sont à confirmer.</div>
 
@@ -416,7 +443,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="scroll">
       <a href="#club">Le club</a>
       <a href="#projet">Le projet</a>
-            <a href="#terrain">Le terrain</a>
+            <a href="#detail">Le terrain</a>
       <a href="#budget">Budget</a>
       <a href="#partenaires">Partenaires</a>
       <a href="#calendrier">Calendrier</a>
@@ -562,33 +589,17 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <p class="kick">Le terrain en détail</p>
         <h2>Le terrain, élément par élément</h2>
+        <p class="lead casal">Fourni et posé par Casal Sport (Altorf, 67), structure fabriquée par Metalu-Plast, certifiée ISO 9001. Terrain conforme au cahier des charges de la Fédération Française de Football.</p>
       </div>
     </div>
     <figure class="rig" id="rig">
       <img src="img/3d-iso.jpg" alt="Rendu 3D du projet de terrain de foot à 5 : gazon, buts, filets de 6 m, mâts d'éclairage et palissades">
+      <canvas class="rig-3d" id="rig3d" aria-label="Maquette 3D du terrain : glisser pour tourner autour"></canvas>
+      <div class="eq-ctl rig-ctl"><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="home" aria-label="Revenir à la vue d'ensemble">⟲</button></div>
+      <div class="rig-card" id="rigcard" hidden><button type="button" class="rig-x" id="rigx" aria-label="Fermer">×</button><b id="rigt"></b><p id="rigp"></p><a class="btn a" id="riga" href="#partenaires" hidden>Devenir partenaire</a></div>
     </figure>
-    <p class="hint">Cliquez sur un numéro pour découvrir chaque élément du terrain.</p>
+    <p class="hint rig-hint">Cliquez sur un numéro : la caméra vous emmène sur l'élément. Faites glisser la maquette pour tourner autour du terrain (clic droit ou deux doigts pour vous déplacer, Ctrl + molette ou +/− pour zoomer).</p>
     <ol class="keys" id="keys"></ol>
-  </div>
-</section>
-
-<section class="band" id="terrain">
-  <div class="in tech">
-    <div>
-      <h2>Un équipement professionnel, garanti</h2>
-      <p class="lead">Fourni et posé par Casal Sport (Altorf, 67), structure fabriquée par Metalu-Plast, certifiée ISO 9001. Terrain conforme au cahier des charges de la Fédération Française de Football.</p>
-      <ul class="spec">
-        <li><b>Dimensions</b><span>30 × 18 m, soit 540 m² de jeu</span></li>
-        <li><b>Gazon</b><span>Eurofield PUR S35, 35 mm, sur couche de souplesse Trocellen 12 mm (normes EN 15330 et NF P90-112)</span></li>
-        <li><b>Structure</b><span>Acier galvanisé thermolaqué : 2 frontons de 6 m de haut et 2 palissades de 30 m</span></li>
-        <li><b>Panneaux</b><span>Panneaux sandwich Monowall gris anthracite ou blanc, en partie basse tout autour</span></li>
-        <li><b>Buts et filets</b><span>2 buts 4 × 2 m, filets sans nœuds en rehausse sur tout le pourtour</span></li>
-        <li><b>Éclairage</b><span>6 mâts bipodes de 6,30 m avec projecteurs LED Speqtris (150 lm/W)</span></li>
-        <li><b>Accès</b><span>Porte de 1,5 × 2 m, accessible aux personnes à mobilité réduite</span></li>
-        <li><b>Garanties</b><span>Structure acier 10 ans ; gazon et buts 5 ou 10 ans <span class="hyp">À confirmer</span></span></li>
-      </ul>
-    </div>
-    <img src="img/3d-iso.jpg" alt="Rendu 3D en perspective du terrain de foot à 5 avec ses filets, ses buts et ses six mâts d'éclairage">
   </div>
 </section>
 
@@ -688,14 +699,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <button type="button" class="dlg-x" id="lbx" aria-label="Fermer">×</button>
   <img id="lbimg" alt="">
 </div>
-<div class="dlg" id="dlg" hidden>
-  <div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlgt">
-    <button type="button" class="dlg-x" id="dlgx" aria-label="Fermer">×</button>
-    <img id="dlgimg" alt="">
-    <div class="dlg-txt"><h3 id="dlgt"></h3><p id="dlgp"></p><p class="dlg-cap">Photo : exemple de terrain réalisé par Casal Sport, ailleurs qu'à Uffheim.</p><a class="btn a" id="dlga" href="#partenaires" hidden>Voir les emplacements</a></div>
-  </div>
-</div>
-
 <footer class="band" style="padding-block:24px">
   <div class="in"><span>FC Uffheim · Projet de terrain de foot à 5 synthétique</span><span>Visuels et données techniques : Casal Sport / Metalu-Plast</span></div>
 </footer>
@@ -740,23 +743,33 @@ if(!RM){const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))
 
 /* points cliquables */
 const pins=[
- [50,42,'Gazon synthétique','35 mm, sur 540 m²','ex-gazon','Gazon Eurofield PUR S35 : fibres de 35 mm lestées de 14 kg de sable par m², posées sur une couche de souplesse Trocellen de 12 mm conforme aux exigences de la FFF (normes EN 15330 et NF P90-112). Ligne médiane et lignes de but tracées.'],
- [66,9,'Filets de 6 m','derrière les buts','ex-filets','Derrière chaque but, un fronton de 6 m de haut : panneaux pleins en bas, puis filets sans nœuds à mailles de 120 mm, renforcés autour des buts. Les côtés reçoivent aussi une rehausse de filets : le ballon reste sur le terrain.'],
- [16.5,25,'6 mâts LED','pour jouer le soir','ex-eclairage','6 mâts bipodes de 6,30 m équipés de projecteurs LED Speqtris : 150 lumens par watt, 76 000 heures de durée de vie, garantie constructeur de 5 ans. Un éclairage asymétrique pensé pour le sport.'],
- [20.5,64,'2 buts 4 × 2 m','sur les frontons','ex-but','Deux buts de 4 × 2 m en acier galvanisé thermolaqué blanc, avec arceaux renforcés et filets de fond noirs.'],
- [68,62,'Votre marque ici','sur les palissades de 30 m','ex-palissade','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
+ [50,42,'Gazon synthétique','35 mm, sur 540 m²','','Gazon Eurofield PUR S35 : fibres de 35 mm lestées de 14 kg de sable par m², posées sur une couche de souplesse Trocellen de 12 mm conforme aux exigences de la FFF (normes EN 15330 et NF P90-112). Ligne médiane et lignes de but tracées.'],
+ [66,9,'Structure et filets','frontons de 6 m, palissades de 30 m','','Une structure en acier galvanisé thermolaqué : 2 frontons de 6 m de haut derrière les buts et 2 palissades de 30 m sur les côtés. En bas, des panneaux pleins ; au-dessus, des filets sans nœuds à mailles de 120 mm, renforcés autour des buts. Le ballon reste sur le terrain.'],
+ [16.5,25,'6 mâts LED','pour jouer le soir','','6 mâts bipodes de 6,30 m équipés de projecteurs LED Speqtris : 150 lumens par watt, 76 000 heures de durée de vie, garantie constructeur de 5 ans. Un éclairage asymétrique pensé pour le sport.'],
+ [20.5,64,'2 buts 4 × 2 m','sur les frontons','','Deux buts de 4 × 2 m en acier galvanisé thermolaqué blanc, avec arceaux renforcés et filets de fond noirs.'],
+ [10,60,'Porte d\'accès','1,5 × 2 m, accès PMR','','Dans un angle du terrain, à côté d\'un but : une porte de 1,5 m de large et 2 m de haut. En bas, un panneau plein comme le reste du terrain ; en haut, un treillis soudé en acier galvanisé. Elle s\'ouvre vers l\'extérieur et sert d\'accès technique et d\'accès pour les personnes à mobilité réduite (PMR).'],
+ [68,62,'Votre marque ici','sur les palissades de 30 m','','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
 ];
 const rig=document.getElementById('rig');
 rig.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button type="button" class="pin r${p[6]?' you':''}" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button>`).join(''));
 document.getElementById('keys').innerHTML=pins.map((p,i)=>`<li><button type="button" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button></li>`).join('');
-const dlg=document.getElementById('dlg');let lastF=null;
-const openD=i=>{const p=pins[i];lastF=document.activeElement;document.getElementById('dlgimg').src=`img/${p[4]}.jpg`;document.getElementById('dlgimg').alt=p[2];document.getElementById('dlgt').textContent=p[2];document.getElementById('dlgp').textContent=p[5];document.getElementById('dlga').hidden=!p[6];dlg.hidden=false;document.getElementById('dlgx').focus()};
-const closeD=()=>{dlg.hidden=true;lastF&&lastF.focus()};
-document.querySelectorAll('#rig .pin,#keys button').forEach(b=>b.onclick=()=>openD(+b.dataset.i));
-document.getElementById('dlgx').onclick=closeD;
-document.getElementById('dlga').onclick=()=>{dlg.hidden=true};
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD()});
+/* le terrain élément par élément : maquette 3D + points qui suivent la caméra */
+(()=>{const rigEl=document.getElementById('rig'),card=document.getElementById('rigcard');let R=null,ld=null;
+const V=['gazon','cadre','eclairage','buts','acces','marque'];
+const A=[[0,0.05,0],[15,4.8,-3.5],[-12,6.6,-8.6],[-15.5,1.2,0],[-15.2,1.4,7.9],[6,1.2,9]];
+const pinEls=[...rigEl.querySelectorAll('.pin')];
+const place=()=>{if(!R)return;pinEls.forEach((b,i)=>{const q=R.project(...A[i]);b.style.left=q.x+'px';b.style.top=q.y+'px';b.classList.toggle('off',!q.ok)})};
+const fail=()=>{document.body.classList.remove('dtB');card.hidden=true};
+const get=()=>ld||(ld=import('./js/terrain3d.js').then(m=>{R=m.init(document.getElementById('rig3d'));R.onDraw(place);R.draw();place()}).catch(e=>{fail();throw e}));
+const go=i=>{const p=pins[i];pinEls.forEach((b,k)=>b.classList.toggle('on',k===i));rigEl.classList.add('zoomed');
+ document.getElementById('rigt').textContent=p[2];document.getElementById('rigp').textContent=p[5];document.getElementById('riga').hidden=!p[6];card.hidden=false;get().then(()=>R.fly(V[i]))};
+const home=()=>{pinEls.forEach(b=>b.classList.remove('on'));rigEl.classList.remove('zoomed');card.hidden=true;R&&R.fly('ensemble')};
+document.getElementById('rigx').onclick=home;
+rigEl.querySelectorAll('.rig-ctl button').forEach(b=>b.onclick=()=>get().then(()=>{const z=b.dataset.z;if(z==='in')R.zoomIn();else if(z==='out')R.zoomOut();else home()}));
+document.querySelectorAll('#rig .pin,#keys button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();get().catch(()=>{})}},{rootMargin:'600px 0px'});io.observe(rigEl)}else get().catch(()=>{});
+addEventListener('resize',()=>place());})();
+
 
 /* avant / après */
 const br=document.getElementById('barange');

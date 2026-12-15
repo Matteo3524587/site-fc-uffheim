@@ -383,7 +383,15 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .zoom:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(15,8,25,.92);display:grid;place-items:center;padding:clamp(12px,3vw,40px);cursor:zoom-out}
 .lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:default}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;max-height:100%;touch-action:pan-y;user-select:none}
+.lb img{max-width:min(100%,calc(100vw - 140px));max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;cursor:grab;-webkit-user-drag:none}
+.lb figcaption{color:#ddd5ea;font-size:14px;text-align:center;max-width:70ch}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#2e1a49;font:700 34px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding-bottom:4px;z-index:2}
+.lb-nav:hover{background:#d9c8f5}
+.lb-nav:focus-visible{outline:3px solid #d9c8f5;outline-offset:3px}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-count{position:fixed;bottom:12px;left:0;right:0;max-width:none;width:100%;text-align:center;color:#fff;font:600 14px Inter,sans-serif;margin:0}
+@media(max-width:600px){.lb-nav{width:42px;height:42px;font-size:28px;top:auto;bottom:40px;transform:none}.lb img{max-width:100%;max-height:calc(100vh - 170px)}}
 .lb .dlg-x{position:fixed;top:12px;right:12px;background:#fff;color:#2e1a49}
 
 .ba-zoom{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font-size:20px;cursor:zoom-in;display:grid;place-items:center}
@@ -425,19 +433,20 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 .ba2 figure{margin:0}
 .ba2 figcaption{font:700 20px/1.2 "Barlow Condensed",sans-serif;color:#432666;margin-bottom:8px}
 .ba2 .ba{max-width:none;margin:0}
-.hreel{position:relative;overflow:hidden;margin-top:20px;border-radius:14px}
-.hreel::before,.hreel::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
-.hreel::before{left:0;background:linear-gradient(90deg,var(--panel),transparent)}
-.hreel::after{right:0;background:linear-gradient(270deg,var(--panel),transparent)}
-.hreel-track{display:flex;gap:12px;width:max-content;animation:reelright 40s linear infinite}
-.hreel:hover .hreel-track,.hreel:focus-within .hreel-track{animation-play-state:paused}
-@keyframes reelright{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.hreel .zoom{flex:0 0 auto;width:clamp(220px,26vw,330px);position:relative;border:0;padding:0;background:none;cursor:zoom-in;margin-right:0}
-.hreel .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.hreel-wrap{position:relative;margin-top:20px}
+.hreel-wrap::before,.hreel-wrap::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.hreel-wrap::before{left:0;background:linear-gradient(90deg,var(--panel),transparent)}
+.hreel-wrap::after{right:0;background:linear-gradient(270deg,var(--panel),transparent)}
+.hreel{overflow-x:auto;overflow-y:hidden;border-radius:14px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;user-select:none}
+.hreel::-webkit-scrollbar{display:none}
+.hreel.drag{cursor:grabbing}
+.hreel-track{display:flex;gap:12px;width:max-content}
+.hreel .zoom{flex:0 0 auto;width:clamp(220px,26vw,330px);position:relative;border:0;padding:0;background:none;cursor:inherit;margin-right:0}
+.hreel .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;-webkit-user-drag:none;pointer-events:none}
 .hreel .zoom em{position:absolute;left:8px;right:8px;bottom:8px;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:#fff;background:rgba(46,26,73,.8);padding:4px 8px;border-radius:8px;opacity:0;transition:opacity .2s;text-align:left}
 .hreel .zoom:hover em,.hreel .zoom:focus-visible em{opacity:1}
-@media (prefers-reduced-motion:reduce){.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom[aria-hidden=true]{display:none}}
-@media (max-width:760px){.ba2{grid-template-columns:minmax(0,1fr)}.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom{width:70vw}.hreel .zoom[aria-hidden=true]{display:none}.hreel::before,.hreel::after{display:none}}
+.hreel-hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+@media (max-width:760px){.ba2{grid-template-columns:minmax(0,1fr)}.hreel .zoom{width:70vw}.hreel-wrap::before,.hreel-wrap::after{display:none}}
 
 /* caractéristiques techniques en 2 colonnes, couleurs du club */
 #detail .spec-t{font-size:26px;margin:clamp(28px,4vw,44px) 0 12px;color:var(--pur)}
@@ -629,7 +638,8 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
         <figure><figcaption>Devant le club-house</figcaption><div class="ba"><img class="ba-after" src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house"><div class="ba-before"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house" loading="lazy"></div><span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span><div class="ba-bar"><i></i></div><button type="button" class="ba-zoom" aria-label="Agrandir l'avant/après">⤢</button><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></figure>
         <figure><figcaption>Le long du chemin</figcaption><div class="ba"><img class="ba-after" src="img/visuel2.jpg" alt="Photomontage du projet de terrain le long du chemin, avec ses mâts d'éclairage"><div class="ba-before"><img src="img/avant2.jpg" alt="L'emplacement aujourd'hui vu depuis le chemin : l'ancien court en terre battue, grillagé" loading="lazy"></div><span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span><div class="ba-bar"><i></i></div><button type="button" class="ba-zoom" aria-label="Agrandir l'avant/après">⤢</button><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></figure>
       </div>
-      <div class="hreel" aria-label="Autres images du projet"><div class="hreel-track" id="hreelTrack"></div></div>
+      <div class="hreel-wrap"><div class="hreel" id="hreel" aria-label="Autres images du projet"><div class="hreel-track" id="hreelTrack"></div></div></div>
+      <p class="hreel-hint">Faites glisser les images pour les faire défiler, cliquez pour agrandir.</p>
     </div>
   </div>
 </section>
@@ -764,7 +774,10 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
   <button type="button" class="dlg-x" id="lbx" aria-label="Fermer">×</button>
-  <img id="lbimg" alt="">
+  <button type="button" class="lb-nav lb-prev" id="lbprev" aria-label="Photo précédente">‹</button>
+  <figure class="lb-fig"><img id="lbimg" alt="" draggable="false"><figcaption id="lbcap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbnext" aria-label="Photo suivante">›</button>
+  <p class="lb-count" id="lbcount" aria-live="polite"></p>
 </div>
 <footer class="band" style="padding-block:24px">
   <div class="in"><span>FC Uffheim · Projet de terrain de foot à 5 synthétique</span><span>Visuels et données techniques : Casal Sport / Metalu-Plast</span></div>
@@ -866,15 +879,45 @@ const imgs=[
 ];
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');let lbF=null;
 const lbClose=()=>{lb.hidden=true;lbi.src='';lbF&&lbF.focus()};
+/* navigation entre les photos agrandies : flèches, clavier, swipe */
+let lbList=[],lbIdx=0;
+const lbShow=i=>{lbIdx=(i+lbList.length)%lbList.length;const [f,c]=lbList[lbIdx];lbi.src=`img/${f}.jpg`;lbi.alt=c;document.getElementById('lbcap').textContent=c;document.getElementById('lbcount').textContent=`${lbIdx+1} / ${lbList.length}`};
+const lbOpen=(list,i,from)=>{lbList=list;lbF=from;lbShow(i);lb.hidden=false;document.getElementById('lbx').focus()};
+document.getElementById('lbprev').onclick=e=>{e.stopPropagation();lbShow(lbIdx-1)};
+document.getElementById('lbnext').onclick=e=>{e.stopPropagation();lbShow(lbIdx+1)};
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='ArrowLeft')lbShow(lbIdx-1);else if(e.key==='ArrowRight')lbShow(lbIdx+1)});
+{let sx=null,moved=false;const fig=lb.querySelector('.lb-fig');
+ fig.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false});
+ fig.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){moved=true;lbShow(lbIdx+(dx<0?1:-1))}});
+ fig.addEventListener('click',e=>{e.stopPropagation()});}
 document.getElementById('lbx').onclick=lbClose;
-lb.addEventListener('click',e=>{if(e.target!==lbi)lbClose()});
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbClose()});
 
 /* galerie défilante (gauche → droite) */
 (()=>{const ht=document.getElementById('hreelTrack');
 const two=imgs.filter(([f])=>!/^visuel/.test(f)).map(([f,c])=>`<button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"><em>${c}</em></button>`).join('');
 ht.innerHTML=two+two.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
-ht.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});})();
+const hl=imgs.filter(([f])=>!/^visuel/.test(f));ht.querySelectorAll('.zoom').forEach((b,i)=>b.onclick=()=>lbOpen(hl,i%hl.length,b));
+/* défilement : automatique (vers la droite) + glisser à la souris ou au doigt */
+const w=document.getElementById('hreel'),RMs=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const items=[...ht.children],n=items.length/2;let per=0,pos=0,hover=false,touch=false,drag=null,justDragged=false,idleUntil=0,lastT=0,prog=false;
+const measure=()=>{per=items[n].offsetLeft-items[0].offsetLeft};
+const norm=()=>{if(per>0){while(pos<0)pos+=per;while(pos>=per)pos-=per}};
+let lastSet=-1;const apply=()=>{w.scrollLeft=pos;lastSet=w.scrollLeft};
+const step=t=>{const dt=lastT?Math.min(64,t-lastT):0;lastT=t;
+ if(!RMs&&!hover&&!touch&&!drag&&t>idleUntil&&per>0){pos-=dt*0.04;norm();apply()}
+ requestAnimationFrame(step)};
+addEventListener('load',()=>{measure();pos=per;norm();apply()});measure();pos=per>0?per/2:0;apply();
+addEventListener('resize',()=>{const k=per?pos/per:0;measure();pos=k*per;apply()});
+requestAnimationFrame(step);
+w.addEventListener('mouseenter',()=>hover=true);w.addEventListener('mouseleave',()=>{hover=false});
+w.addEventListener('touchstart',()=>{touch=true},{passive:true});w.addEventListener('touchend',()=>{touch=false;idleUntil=performance.now()+2500},{passive:true});
+w.addEventListener('scroll',()=>{if(drag||Math.abs(w.scrollLeft-lastSet)<2)return;pos=w.scrollLeft;const p0=pos;norm();if(pos!==p0)apply();idleUntil=performance.now()+2500});
+w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,p:pos,m:0};w.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx));pos=drag.p-dx;norm();apply()});
+addEventListener('pointerup',()=>{if(!drag)return;justDragged=drag.m>5;drag=null;w.classList.remove('drag');idleUntil=performance.now()+2500});
+w.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.preventDefault();justDragged=false}},true);})();
 
 
 /* PRIX DES EMPLACEMENTS : à modifier ici (hypothèses) */

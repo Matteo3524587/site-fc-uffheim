@@ -334,7 +334,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #plan [data-id]{cursor:pointer}
 #plan [data-id]:hover{fill:#fff}
 #plan [data-id]:focus-visible{outline:none;stroke:#ffc8ff;stroke-width:3}
-#plan [data-id].sel{fill:#fff;stroke:#d9c8f5;stroke-width:3}
+#plan [data-id].sel{fill:#8c7ea2;stroke:#fff;stroke-width:2}
 #plan [data-id].sold{fill:#c62828;cursor:not-allowed}
 .plan-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0 0}
 .plan-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #2e1a49}
@@ -893,7 +893,7 @@ svg.innerHTML=v;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* sélection de plusieurs panneaux */
 const sel=new Set(['PN-5'].filter(i=>!SOLD[i]));let soldMsg='';
-{const nS=Object.keys(SOLD).length,nT=spots.length;document.getElementById('planleg').innerHTML=`<span><i style="background:#d9c8f5"></i>Libre</span><span><i style="background:#fff"></i>Votre sélection</span><span><i style="background:#c62828"></i>Déjà réservé${nS?` (${nS} sur ${nT})`:''}</span>`;
+{const nS=Object.keys(SOLD).length,nT=spots.length;document.getElementById('planleg').innerHTML=`<span><i style="background:#d9c8f5"></i>Libre</span><span><i style="background:#8c7ea2"></i>Votre sélection</span><span><i style="background:#c62828"></i>Déjà réservé${nS?` (${nS} sur ${nT})`:''}</span>`;
  svg.querySelectorAll('[data-id]').forEach(r=>{if(SOLD[r.dataset.id])r.setAttribute('aria-label',r.getAttribute('aria-label')+', déjà réservé par '+SOLD[r.dataset.id])})}
 const nameIn=document.getElementById('simname');
 const order=id=>spots.findIndex(z=>z.id===id);
@@ -902,7 +902,7 @@ const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];
 const drawSim=()=>{const n=(nameIn.value.trim()||'Votre entreprise');document.getElementById('mocktxt').textContent=n;
  const last=spots.find(z=>z.id===[...sel].pop());document.getElementById('mock').classList.toggle('wide',!!last&&last.h>last.w);
  document.getElementById('simtext').innerHTML=[...sel].map(id=>{const o=spots.find(z=>z.id===id);const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;
-  return `<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="#2e1a49" pointer-events="none">${esc(n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n)}</text>`}).join('')};
+  return `<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="#fff" pointer-events="none">${esc(n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n)}</text>`}).join('')};
 const render=()=>{svg.querySelectorAll('[data-id]').forEach(r=>{r.classList.toggle('sel',sel.has(r.dataset.id));r.setAttribute('aria-pressed',sel.has(r.dataset.id))});
  const it=items(),tot=it.reduce((t,x)=>t+x.p,0),nb=[...sel].length;const pk=document.getElementById('pick');
  pk.innerHTML=it.length?`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">${nb} panneau${nb>1?'x':''}</span></div><ul class="pk-l">${it.map(x=>`<li><span><b>${x.t}</b><em>${x.d}</em></span><strong>${eur(x.p)}</strong><button type="button" class="pk-x" data-ids="${x.ids.join(',')}" aria-label="Retirer ${x.t}">×</button></li>`).join('')}</ul><div class="pk-t"><span>Total</span><strong>${eur(tot)}</strong></div><div class="pk-f"><span>Engagement 3 ans · tarifs indicatifs</span><button type="button" class="pk-c" id="pkclear">Tout retirer</button></div>`

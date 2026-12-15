@@ -533,9 +533,18 @@ body.hC .sl-foot{width:100%;text-align:left}
 .hist li.star::before,.hist li.star.boom::before{top:6px!important;animation:none!important;box-shadow:none!important}
 .hist li.star span{font-weight:400!important}
 .hist li.star.boom b{animation:none!important}
+/* prix : version 2 sans prix retenue le 15/12 (retirer la classe pB du body pour réafficher les prix PRIX) */
+body:not(.pB) .pB-only,body.pB .pA-only{display:none!important}
+.offer .pr.pr-d{font-size:20px;white-space:nowrap}
+.px-cta{margin-top:14px;background:#432666;color:#fff;border-radius:12px;padding:18px 20px}
+.px-cta b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;color:#d9c8f5;margin-bottom:6px}
+.px-cta p{margin:0 0 14px;font-size:15px;color:#fff}
+body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
+.pk-ask{font:700 20px "Barlow Condensed",sans-serif;color:#d9c8f5!important;text-decoration:none}
+.pk-ask:hover{text-decoration:underline}
 </style>
 </head>
-<body class="dtB hB hC">
+<body class="dtB hB hC pB">
 
 <div class="draft">Version de travail, à valider par le club. Les éléments marqués <span class="hyp">Hypothèse</span> sont à confirmer.</div>
 
@@ -741,8 +750,9 @@ body.hC .sl-foot{width:100%;text-align:left}
       </div>
       <div>
         <div class="offers" id="offers"></div>
-        <div class="total"><span>Si tous les emplacements sont pris</span><strong id="tot"></strong></div>
-        <p style="font-size:14px;color:var(--soft);margin-top:10px"><span class="hyp">Hypothèse</span> Tarifs et durée d'engagement (3 ans) indicatifs, à fixer par le comité du club.</p>
+        <div class="total pA-only"><span>Si tous les emplacements sont pris</span><strong id="tot"></strong></div>
+        <div class="px-cta pB-only"><b>Tarifs sur demande</b><p>Les tarifs des emplacements sont en cours de définition par le comité du club. Pour connaître le prix d'un panneau ou de l'offre partenaire principal, contactez Rémi Muller, vice-président du FC Uffheim.</p><a class="btn a" href="#contact">Demander un tarif</a></div>
+        <p class="pA-only" style="font-size:14px;color:var(--soft);margin-top:10px"><span class="hyp">Hypothèse</span> Tarifs et durée d'engagement (3 ans) indicatifs, à fixer par le comité du club.</p>
       </div>
     </div>
     <div class="plus">
@@ -834,7 +844,7 @@ const teams=[
  ['','Équipe 2','District 4','L\'équipe réserve','equipe2','Aurélien Bisel'],
  ['','Équipe 3','District 7','Pour que chacun ait sa place','equipe3','Frédéric Hauss'],
  ['','École de foot','U7 et U9','Environ 60 pitchouns au club (janvier 2026)','pitchouns'],
- ['','Jeunes','U10 à U19','En entente avec l\'EJPS'],
+ ['','Jeunes','U10 à U19','En entente avec l\'EJPS','jeunes','','sans-entraineur'],
  ['tall','Le club','300 licenciés','De pitchoun à vétéran','','','club']
 ];
 const T=document.getElementById('teams');
@@ -958,7 +968,8 @@ const offers=[
  {id:'p',t:'Panneau palissade',p:PRIX.palissade,q:20,d:'Environ 3 × 1 m le long des côtés, visible depuis le chemin et le club-house.',c:'#7cc68a'}
 ];
 const eur=n=>n.toLocaleString('fr-FR')+' €';
-document.getElementById('offers').innerHTML=offers.map(o=>`<div class="offer${o.top?' top':''}"><h3>${o.t}</h3><span class="pr">${eur(o.p)}</span><span class="qty">${o.q} emplacement${o.q>1?'s':''}</span><p>${o.d}</p></div>`).join('');
+const NOPX=()=>document.body.classList.contains('pB');
+const drawOffers=()=>document.getElementById('offers').innerHTML=offers.map(o=>`<div class="offer${o.top?' top':''}"><h3>${o.t}</h3><span class="pr${NOPX()?' pr-d':''}">${NOPX()?'Prix sur demande':eur(o.p)}</span><span class="qty">${o.q} emplacement${o.q>1?'s':''}</span><p>${o.d}</p></div>`).join('');drawOffers();
 document.getElementById('tot').textContent=eur(offers.reduce((s,o)=>s+o.p*o.q,0));
 
 /* plan SVG : 30 x 18 m -> 540 x 324 px, origine (50,48) */
@@ -1004,12 +1015,13 @@ const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];
 const drawSim=()=>{document.getElementById('simtext').innerHTML=''};
 const render=()=>{svg.querySelectorAll('[data-id]').forEach(r=>{r.classList.toggle('sel',sel.has(r.dataset.id));r.setAttribute('aria-pressed',sel.has(r.dataset.id))});
  const it=items(),tot=it.reduce((t,x)=>t+x.p,0),nb=[...sel].length;const pk=document.getElementById('pick');
- pk.innerHTML=it.length?`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">${nb} panneau${nb>1?'x':''}</span></div><ul class="pk-l">${it.map(x=>`<li><span><b>${x.t}</b><em>${x.d}</em></span><strong>${eur(x.p)}</strong><button type="button" class="pk-x" data-ids="${x.ids.join(',')}" aria-label="Retirer ${x.t}">×</button></li>`).join('')}</ul><div class="pk-t"><span>Total</span><strong>${eur(tot)}</strong></div><div class="pk-f"><span>Engagement 3 ans · tarifs indicatifs</span><button type="button" class="pk-c" id="pkclear">Tout retirer</button></div>`
+ pk.innerHTML=it.length?`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">${nb} panneau${nb>1?'x':''}</span></div><ul class="pk-l">${it.map(x=>`<li><span><b>${x.t}</b><em>${x.d}</em></span>${NOPX()?'':`<strong>${eur(x.p)}</strong>`}<button type="button" class="pk-x" data-ids="${x.ids.join(',')}" aria-label="Retirer ${x.t}">×</button></li>`).join('')}</ul>${NOPX()?`<div class="pk-t"><span>Tarif</span><a class="pk-ask" href="#contact">Prenez contact →</a></div>`:`<div class="pk-t"><span>Total</span><strong>${eur(tot)}</strong></div>`}<div class="pk-f"><span>${NOPX()?'Engagement 3 ans':'Engagement 3 ans · tarifs indicatifs'}</span><button type="button" class="pk-c" id="pkclear">Tout retirer</button></div>`
   :`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">0 panneau</span></div><p class="pk-e">Cliquez sur un panneau du plan pour l'ajouter.</p>`;
  if(soldMsg)pk.insertAdjacentHTML('beforeend',`<p class="pk-sold" role="status">${soldMsg}</p>`);
  pk.querySelectorAll('.pk-x').forEach(b=>b.onclick=()=>{b.dataset.ids.split(',').forEach(i=>sel.delete(i));render()});
  const c=document.getElementById('pkclear');if(c)c.onclick=()=>{sel.clear();render()};
  drawSim()};
+window.__pxRedraw=()=>{drawOffers();render()};
 const toggle=id=>{if(SOLD[id]){const o=spots.find(z=>z.id===id);soldMsg=`${o.t} est déjà réservé par ${esc(SOLD[id])}.`;render();soldMsg='';return}const o=spots.find(z=>z.id===id);const grp=o.main?['FG-1','FG-2']:[id];const on=sel.has(id);grp.forEach(g=>{if(on)sel.delete(g);else{sel.delete(g);sel.add(g)}});render()};
 svg.querySelectorAll('[data-id]').forEach(r=>{r.addEventListener('click',()=>toggle(r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(r.dataset.id)}})});
 render();

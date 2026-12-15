@@ -368,6 +368,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mock{position:relative}
 .mock img{position:absolute;left:4%;top:10%;width:92%;height:80%;object-fit:contain}
 .mock.logo span{display:none}
+.mock img[hidden],.sim-rm[hidden]{display:none!important}
 .sim-up{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .sim-up input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .btn-up{display:inline-flex!important;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#432666;color:#fff!important;font:600 15px Inter,sans-serif!important;cursor:pointer;margin:0!important}
@@ -919,7 +920,7 @@ const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];
  ids.forEach(id=>{const o=spots.find(z=>z.id===id);if(o.main){if(!main){main=true;out.push({ids:['FG-1','FG-2'],t:'Offre partenaire principal',d:'Nom du terrain + fronton ouest complet (2 panneaux de 7 m)',p:PRIX.principal})}}else out.push({ids:[id],t:o.t,d:o.d,p:o.p})});return out};
 let LOGO=null;
 const drawSim=()=>{const n=(nameIn.value.trim()||'Votre entreprise');window.__sign=[nameIn.value.trim(),LOGO];window.fcSetSign&&window.fcSetSign(...window.__sign);document.getElementById('mocktxt').textContent=n;
- const mk=document.getElementById('mock'),mi=document.getElementById('mockimg');mk.classList.toggle('logo',!!LOGO);mi.hidden=!LOGO;if(LOGO)mi.src=LOGO;
+ const mk=document.getElementById('mock'),mi=document.getElementById('mockimg');mk.classList.toggle('logo',!!LOGO);mi.hidden=!LOGO;if(LOGO)mi.src=LOGO;else mi.removeAttribute('src');
  const last=spots.find(z=>z.id===[...sel].pop());mk.classList.toggle('wide',!!last&&last.h>last.w);
  document.getElementById('simtext').innerHTML=[...sel].map(id=>{const o=spots.find(z=>z.id===id);const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;
   if(LOGO){const w=vert?o.h:o.w,h=vert?o.w:o.h;return `<g transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" pointer-events="none"><rect x="${cx-w/2+1}" y="${cy-h/2+1}" width="${w-2}" height="${h-2}" fill="#fff"/><image href="${LOGO}" x="${cx-w/2+2}" y="${cy-h/2+2}" width="${w-4}" height="${h-4}" preserveAspectRatio="xMidYMid meet"/></g>`}

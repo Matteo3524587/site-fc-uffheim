@@ -24,6 +24,8 @@
 --hyp:light-dark(#fff1e6,#3a2516);
 --hyp-ink:light-dark(#9a3b00,#ffb489)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* mobile : toujours les couleurs sombres (choix de Mattéo 15/12) */
+@media(max-width:600px){:root,:root[data-theme=light]{color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -527,6 +529,7 @@ body.hC .sl-foot{width:100%;text-align:left}
 @media(max-width:600px){body.hC .slider h1.hb-t{font-size:clamp(40px,12vw,60px)}}
 
 /* mobile : section projet sans les chiffres (Mattéo 15/12) */
+@media(max-width:600px){#partenaires .plus{display:none}}
 @media(max-width:600px){#projet .stats{display:none}}
 /* 6e carte : le club */
 .flipz .tall button,.flipz .tall.on button,.flipz .tall.demo button,.flipz .tall:hover button{transform:none!important;cursor:default}
@@ -711,7 +714,7 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
       <div class="sc" role="button" tabindex="0" data-i="2"><span class="sc-h"><i>3</i><b>6 mâts LED</b></span><dl><div><dt>Mâts</dt><dd>6 × 6,30 m</dd></div><div><dt>Projecteurs</dt><dd>LED Speqtris</dd></div><div><dt>Rendement</dt><dd>150 lumens par watt</dd></div></dl></div>
       <div class="sc" role="button" tabindex="0" data-i="3"><span class="sc-h"><i>4</i><b>2 buts</b></span><dl><div><dt>Dimensions</dt><dd>4 × 2 m</dd></div><div><dt>Matériau</dt><dd>Acier thermolaqué blanc</dd></div><div><dt>Pose</dt><dd>Intégrés aux frontons</dd></div></dl></div>
       <div class="sc" role="button" tabindex="0" data-i="4"><span class="sc-h"><i>5</i><b>Porte d'accès</b></span><dl><div><dt>Dimensions</dt><dd>1,5 × 2 m</dd></div><div><dt>Accès</dt><dd>PMR et technique</dd></div><div><dt>Ouverture</dt><dd>Vers l'extérieur</dd></div></dl></div>
-      <div class="sc you" role="button" tabindex="0" data-i="5"><span class="sc-h"><i>6</i><b>Votre entreprise ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades et frontons</dd></div><div><dt>Visibilité</dt><dd>Matchs et entraînements</dd></div><div><dt>Offres</dt><dd><a class="sc-link" href="#partenaires">Voir les offres ↓</a></dd></div></dl></div>
+      <div class="sc you" role="button" tabindex="0" data-i="5"><span class="sc-h"><i>6</i><b>Votre entreprise ici</b></span><dl><div><dt>Emplacements</dt><dd>Côtés et derrière les buts</dd></div><div><dt>Visibilité</dt><dd>Matchs et entraînements</dd></div><div><dt>Offres</dt><dd><a class="sc-link" href="#partenaires">Voir les offres ↓</a></dd></div></dl></div>
     </div>
   </div>
 </section>
@@ -744,7 +747,7 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
 <section class="band" id="partenaires">
   <div class="in">
     <h2>Votre publicité sur le terrain</h2>
-    <p class="lead">Le terrain est entouré de panneaux pleins sur 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. Chacun de ces mètres peut porter le nom d'un partenaire, visible à chaque match, entraînement et tournoi.</p>
+    <p class="lead">Le terrain est entouré de panneaux pleins sur 1 m de haut : deux palissades de 30 m sur les côtés et deux murs de 18 m derrière les buts. Chacun de ces mètres peut porter le nom d'un partenaire, visible à chaque match, entraînement et tournoi.</p>
     <div class="sp">
       <div>
         <div class="plan">
@@ -823,9 +826,6 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
   <button type="button" class="lb-nav lb-next" id="lbnext" aria-label="Photo suivante">›</button>
   <p class="lb-count" id="lbcount" aria-live="polite"></p>
 </div>
-<footer class="band" style="padding-block:24px">
-  <div class="in"><span>FC Uffheim · Projet de terrain de foot à 5 synthétique</span><span>Visuels et données techniques : Casal Sport / Metalu-Plast</span></div>
-</footer>
 
 <script>
 {
@@ -875,7 +875,7 @@ const pins=[
  [16.5,25,'6 mâts LED','pour jouer le soir','','6 mâts bipodes de 6,30 m équipés de projecteurs LED Speqtris : 150 lumens par watt, 76 000 heures de durée de vie, garantie constructeur de 5 ans. Un éclairage asymétrique pensé pour le sport.'],
  [20.5,64,'2 buts 4 × 2 m','sur les frontons','','Deux buts de 4 × 2 m en acier galvanisé thermolaqué blanc, avec arceaux renforcés et filets de fond noirs.'],
  [10,60,'Porte d\'accès','1,5 × 2 m, accès PMR','','Dans un angle du terrain, à côté d\'un but : une porte de 1,5 m de large et 2 m de haut. En bas, un panneau plein comme le reste du terrain ; en haut, un treillis soudé en acier galvanisé. Elle s\'ouvre vers l\'extérieur et sert d\'accès technique et d\'accès pour les personnes à mobilité réduite (PMR).'],
- [68,62,'Votre entreprise ici','sur les palissades de 30 m','','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
+ [68,62,'Votre entreprise ici','sur les palissades de 30 m','','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m sur les côtés et deux murs de 18 m derrière les buts. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
 ];
 const rig=document.getElementById('rig');
 rig.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button type="button" class="pin r${p[6]?' you':''}" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button>`).join(''));
@@ -970,8 +970,8 @@ w.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.preventDefa
 /* PRIX DES EMPLACEMENTS : à modifier ici (hypothèses) */
 const PRIX={principal:15000,fronton:3000,palissade:1200};
 const offers=[
- {id:'n',t:'Partenaire principal',p:PRIX.principal,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus un fronton complet (2 panneaux de 7 m) et la mise en avant à l\'inauguration.',c:'#d9c8f5'},
- {id:'f',t:'Panneau fronton',p:PRIX.fronton,q:2,d:'Environ 7 × 1 m à côté d\'un but, face au jeu : l\'emplacement le plus vu.',c:'#2b8a3e'},
+ {id:'n',t:'Partenaire principal',p:PRIX.principal,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus les 2 panneaux de 7 m derrière l\'un des buts et la mise en avant à l\'inauguration.',c:'#d9c8f5'},
+ {id:'f',t:'Panneau derrière le but',p:PRIX.fronton,q:2,d:'Environ 7 × 1 m à côté d\'un but, face au jeu : l\'emplacement le plus vu.',c:'#2b8a3e'},
  {id:'p',t:'Panneau palissade',p:PRIX.palissade,q:20,d:'Environ 3 × 1 m le long des côtés, visible depuis le chemin et le club-house.',c:'#7cc68a'}
 ];
 const eur=n=>n.toLocaleString('fr-FR')+' €';
@@ -996,18 +996,18 @@ const SOLD={
 const spots=[];
 for(let i=0;i<10;i++){spots.push({id:'PN-'+(i+1),x:X+i*3*s+1,y:Y-b-4,w:3*s-2,h:b,t:'Panneau palissade nord n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade});spots.push({id:'PS-'+(i+1),x:X+i*3*s+1,y:Y+H+4,w:3*s-2,h:b,t:'Panneau palissade sud n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade})}
 const h7=7*s;
-spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Fronton ouest, côté nord',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
-spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
-spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Panneau fronton est n° 1',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
-spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Panneau fronton est n° 2',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
+spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Derrière le but ouest, côté nord',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
+spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Derrière le but ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
+spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Panneau derrière le but est n° 1',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
+spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Panneau derrière le but est n° 2',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
 v+=spots.map(o=>`<rect data-id="${o.id}" class="${SOLD[o.id]?'sold':''}" tabindex="0" role="button" aria-label="${o.t}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#d9c8f5" stroke="#2e1a49"/>`).join('');
 v+=spots.filter(o=>SOLD[o.id]).map(o=>{const cx=o.x+o.w/2,cy=o.y+o.h/2,vert=o.h>o.w,n=SOLD[o.id];return `<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${vert?11:9}" fill="#fff" pointer-events="none">${n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n}</text>`}).join('');
 v+='<g id="simtext"></g>';
 const lab=(x,y,t,a='middle',c='#fff')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="${c}">${t}</text>`;
 v+=lab(X+W/2,Y-b-12,'Palissade 30 m · 10 panneaux de 3 m');
 v+=lab(X+W/2,Y+H+b+24,'Palissade 30 m · 10 panneaux de 3 m');
-v+=`<g transform="translate(${X-b-20},${Y+H/2}) rotate(-90)">${lab(0,0,'Fronton 18 m · partenaire principal')}</g>`;
-v+=`<g transform="translate(${X+W+b+20},${Y+H/2}) rotate(90)">${lab(0,0,'Fronton 18 m · 2 panneaux de 7 m')}</g>`;
+v+=`<g transform="translate(${X-b-20},${Y+H/2}) rotate(-90)">${lab(0,0,'Derrière le but · partenaire principal')}</g>`;
+v+=`<g transform="translate(${X+W+b+20},${Y+H/2}) rotate(90)">${lab(0,0,'Derrière le but · 2 panneaux de 7 m')}</g>`;
 v+=lab(X+W/2,Y+H/2-52,'Surface de jeu 540 m²');
 const svg=document.getElementById('plan');
 svg.innerHTML=v;
@@ -1018,7 +1018,7 @@ const sel=new Set(['PN-5'].filter(i=>!SOLD[i]));let soldMsg='';
  svg.querySelectorAll('[data-id]').forEach(r=>{if(SOLD[r.dataset.id])r.setAttribute('aria-label',r.getAttribute('aria-label')+', déjà réservé par '+SOLD[r.dataset.id])})}
 const order=id=>spots.findIndex(z=>z.id===id);
 const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];let main=false;
- ids.forEach(id=>{const o=spots.find(z=>z.id===id);if(o.main){if(!main){main=true;out.push({ids:['FG-1','FG-2'],t:'Offre partenaire principal',d:'Nom du terrain + fronton ouest complet (2 panneaux de 7 m)',p:PRIX.principal})}}else out.push({ids:[id],t:o.t,d:o.d,p:o.p})});return out};
+ ids.forEach(id=>{const o=spots.find(z=>z.id===id);if(o.main){if(!main){main=true;out.push({ids:['FG-1','FG-2'],t:'Offre partenaire principal',d:'Nom du terrain + les 2 panneaux derrière le but ouest',p:PRIX.principal})}}else out.push({ids:[id],t:o.t,d:o.d,p:o.p})});return out};
 const drawSim=()=>{document.getElementById('simtext').innerHTML=''};
 const render=()=>{svg.querySelectorAll('[data-id]').forEach(r=>{r.classList.toggle('sel',sel.has(r.dataset.id));r.setAttribute('aria-pressed',sel.has(r.dataset.id))});
  const it=items(),tot=it.reduce((t,x)=>t+x.p,0),nb=[...sel].length;const pk=document.getElementById('pick');

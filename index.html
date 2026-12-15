@@ -696,7 +696,7 @@ body.hC .sl-foot{width:100%;text-align:left}
       <div class="sc" role="button" tabindex="0" data-i="2"><span class="sc-h"><i>3</i><b>6 mâts LED</b></span><dl><div><dt>Mâts</dt><dd>6 × 6,30 m</dd></div><div><dt>Projecteurs</dt><dd>LED Speqtris</dd></div><div><dt>Rendement</dt><dd>150 lumens par watt</dd></div></dl></div>
       <div class="sc" role="button" tabindex="0" data-i="3"><span class="sc-h"><i>4</i><b>2 buts</b></span><dl><div><dt>Dimensions</dt><dd>4 × 2 m</dd></div><div><dt>Matériau</dt><dd>Acier thermolaqué blanc</dd></div><div><dt>Pose</dt><dd>Intégrés aux frontons</dd></div></dl></div>
       <div class="sc" role="button" tabindex="0" data-i="4"><span class="sc-h"><i>5</i><b>Porte d'accès</b></span><dl><div><dt>Dimensions</dt><dd>1,5 × 2 m</dd></div><div><dt>Accès</dt><dd>PMR et technique</dd></div><div><dt>Ouverture</dt><dd>Vers l'extérieur</dd></div></dl></div>
-      <div class="sc you" role="button" tabindex="0" data-i="5"><span class="sc-h"><i>6</i><b>Votre marque ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades et frontons</dd></div><div><dt>Visibilité</dt><dd>Matchs et entraînements</dd></div><div><dt>Offres</dt><dd><a class="sc-link" href="#partenaires">Voir les offres ↓</a></dd></div></dl></div>
+      <div class="sc you" role="button" tabindex="0" data-i="5"><span class="sc-h"><i>6</i><b>Votre entreprise ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades et frontons</dd></div><div><dt>Visibilité</dt><dd>Matchs et entraînements</dd></div><div><dt>Offres</dt><dd><a class="sc-link" href="#partenaires">Voir les offres ↓</a></dd></div></dl></div>
     </div>
   </div>
 </section>
@@ -858,7 +858,7 @@ const pins=[
  [16.5,25,'6 mâts LED','pour jouer le soir','','6 mâts bipodes de 6,30 m équipés de projecteurs LED Speqtris : 150 lumens par watt, 76 000 heures de durée de vie, garantie constructeur de 5 ans. Un éclairage asymétrique pensé pour le sport.'],
  [20.5,64,'2 buts 4 × 2 m','sur les frontons','','Deux buts de 4 × 2 m en acier galvanisé thermolaqué blanc, avec arceaux renforcés et filets de fond noirs.'],
  [10,60,'Porte d\'accès','1,5 × 2 m, accès PMR','','Dans un angle du terrain, à côté d\'un but : une porte de 1,5 m de large et 2 m de haut. En bas, un panneau plein comme le reste du terrain ; en haut, un treillis soudé en acier galvanisé. Elle s\'ouvre vers l\'extérieur et sert d\'accès technique et d\'accès pour les personnes à mobilité réduite (PMR).'],
- [68,62,'Votre marque ici','sur les palissades de 30 m','','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
+ [68,62,'Votre entreprise ici','sur les palissades de 30 m','','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
 ];
 const rig=document.getElementById('rig');
 rig.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button type="button" class="pin r${p[6]?' you':''}" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button>`).join(''));

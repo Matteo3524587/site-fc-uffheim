@@ -363,6 +363,13 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .flipz .bc .tp{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:8px}
 .flipz .bc>span:not(.ph2){color:#fff;font-size:14px}
 .hist li{transition:opacity .5s ease,transform .5s ease}.hist li.pre{opacity:0;transform:translateY(10px)}
+.hist li.star{border-radius:0 10px 10px 0;padding-top:4px;padding-right:8px;margin-top:-4px}.hist li.star::before{top:10px}
+.hist li.star.boom{animation:starpop 1.1s cubic-bezier(.2,.8,.2,1.2) both}
+.hist li.star.boom::before{animation:starring 1.6s ease-out 3}
+.hist li.star.boom b{animation:staryear 1.1s ease both}
+@keyframes starpop{0%{transform:scale(1);background:transparent}35%{transform:scale(1.07);background:#d9c8f5}100%{transform:scale(1);background:rgba(217,200,245,.45)}}
+@keyframes starring{0%{box-shadow:0 0 0 0 rgba(67,38,102,.55)}100%{box-shadow:0 0 0 16px rgba(67,38,102,0)}}
+@keyframes staryear{0%{letter-spacing:0}40%{letter-spacing:.08em;color:#432666}100%{letter-spacing:0}}
 .why>div{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1.2),box-shadow .25s ease;border-top:4px solid var(--lilac)}.why>div.pre{opacity:0;transform:translateY(28px) scale(.96)}
 @media(hover:hover){.why>div:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(46,26,73,.15)}}
 .zoom{all:unset;display:block;cursor:zoom-in;border-radius:10px}
@@ -701,7 +708,7 @@ T.innerHTML=teams.map(t=>`<div class="${t[0]}"><button type="button" aria-label=
 T.querySelectorAll('button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
 /* frise : les dates apparaissent une à une */
 const hl=[...document.querySelectorAll('.hist li')];
-if(!RM&&hl.length){hl.forEach(li=>li.classList.add('pre'));const hio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hio.disconnect();hl.forEach((li,i)=>setTimeout(()=>li.classList.remove('pre'),200+i*450))}},{threshold:.5});hio.observe(document.querySelector('.hist'))}
+if(!RM&&hl.length){hl.forEach(li=>li.classList.add('pre'));const hio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hio.disconnect();hl.forEach((li,i)=>setTimeout(()=>{li.classList.remove('pre');if(li.classList.contains('star'))setTimeout(()=>li.classList.add('boom'),350)},200+i*450))}},{threshold:.5});hio.observe(document.querySelector('.hist'))}
 /* pourquoi ce terrain : les cases montent une à une */
 const wy=[...document.querySelectorAll('.why>div')];
 if(!RM&&wy.length){wy.forEach(d=>d.classList.add('pre'));const wio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){wio.disconnect();wy.forEach((d,i)=>setTimeout(()=>d.classList.remove('pre'),150+i*250))}},{threshold:.4});wio.observe(document.querySelector('.why'))}
@@ -815,4 +822,3 @@ pick(selId);
 </script>
 </body>
 </html>
- 

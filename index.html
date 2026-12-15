@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain synthétique FC Uffheim B</title>
+<meta name="claude:search" content="Version interactive. Site vitrine d'une page présentant le projet de terrain de foot à 5 synthétique d'un club de football amateur, destiné aux sponsors et partenaires. Il montre des photomontages et rendus 3D du terrain, sa fiche technique, le budget du devis, les emplacements publicitaires sur les frontons et palissades et un calendrier. Style affiche sportive aux couleurs violettes du club, avec son écusson, le gazon vert et une section sur les équipes, comme une plaquette commerciale de club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150f1d);
+--ink:light-dark(#1d1626,#f1eef5);
+--soft:light-dark(#524a5e,#b3aac0);
+--line:light-dark(#e2dde9,#342b40);
+--panel:light-dark(#f3f0f7,#1e1828);
+--anth:#432666;--anth2:#2e1a49;--lilac:#8c7ea2;
+--turf:light-dark(#2b8a3e,#3fae55);
+--turf-d:#1d6b2e;
+--acc:#d9c8f5;--pur:light-dark(#432666,#c9b8e6);
+--hyp:light-dark(#fff1e6,#3a2516);
+--hyp-ink:light-dark(#9a3b00,#ffb489)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
+h3{font-size:24px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.hyp{display:inline-block;background:var(--hyp);color:var(--hyp-ink);font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.draft{background:var(--hyp);color:var(--hyp-ink);font-size:14px;text-align:center;padding:8px 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--anth);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}nav .brand img{width:34px;height:auto}nav b{font-family:"Barlow Condensed",sans-serif;font-size:24px}
+nav .scroll{display:flex;gap:18px}
+nav .scroll a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}
+nav .scroll a:hover,nav .scroll a:focus-visible{opacity:1;text-decoration:underline}
+nav .cta{background:var(--acc);color:#2e1a49;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:6px}
+@media(max-width:820px){nav .scroll{order:3;width:100%;overflow-x:auto;padding-bottom:4px}nav .in{gap:8px 20px}}
+
+/* hero */
+.hero{background:var(--anth);color:#fff;padding-top:clamp(24px,3vw,40px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#ddd5ea;font-size:18px}.hero .slog{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600;color:var(--acc);margin-bottom:10px}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero figcaption{font-size:13px;color:#c3b8d4;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.kpis div{border-top:3px solid var(--lilac);padding-top:8px}
+.kpis div:last-child{border-color:var(--acc)}
+.kpis strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.kpis span{font-size:14px;color:#ddd5ea}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none}
+.btn.a{background:var(--acc);color:#2e1a49}
+.btn.g{border:1px solid var(--lilac);color:#fff}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+
+
+
+/* slider */
+.slider{position:relative;min-height:min(92vh,780px);display:grid;align-items:end;color:#fff;background:var(--anth2);overflow:hidden}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(46,26,73,.96) 0%,rgba(67,38,102,.78) 45%,rgba(67,38,102,.35) 100%)}
+.sl-in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(80px,12vw,140px) max(5vw,16px) 28px}
+.sl-logo{width:clamp(70px,9vw,104px);margin-bottom:14px}
+.slider h1{font-size:clamp(52px,9vw,104px);line-height:.95}
+.slider .slog{font-family:"Barlow Condensed",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;color:var(--acc);margin:0 0 6px}
+.sl-txt{font-size:18px;color:#ece6f5;margin-top:14px;max-width:60ch}
+.sl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px;max-width:900px}
+.sl-kpis div{border-top:3px solid var(--acc);padding-top:8px}
+.sl-kpis strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(26px,3.2vw,38px);line-height:1}
+.sl-kpis span{font-size:14px;color:#ddd5ea}.sl-kpis .hyp{color:#9a3b00;background:#fff1e6}
+.sl-kpis .pj{border-top-color:#fff}.sl-kpis .pj strong{color:var(--acc)}.sl-kpis .pj span{color:#fff;font-weight:600}
+.slider .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:#cfc4e0}
+.dots{display:flex;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent}
+.dots button[aria-current=true]::before{background:#fff}
+@media(max-width:700px){.sl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+.photos.one{grid-template-columns:minmax(0,1fr);max-width:900px}.photos.one .ph{aspect-ratio:21/6}
+
+
+
+/* projet version B */
+.ab{background:#fff1e6;color:#9a3b00;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+.show{background:var(--bg)}
+.show .top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.show .kick{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;color:var(--lilac);margin:0 0 6px}
+.show h2{font-size:clamp(32px,4.4vw,58px);line-height:1;color:var(--pur);margin:0}
+.show .top p{font-size:18px;color:var(--soft);margin:0}
+.show .top p strong{color:var(--ink)}
+.rig{position:relative;margin:clamp(20px,3vw,40px) 0 0;background:#fff;border-radius:16px}
+.rig img{width:100%;border-radius:16px}
+.pin{position:absolute;transform:translate(-15px,-50%);display:flex;align-items:center;gap:8px;pointer-events:none}
+.pin i{flex:none;width:30px;height:30px;border-radius:50%;background:#432666;color:#fff;font:600 14px/30px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 6px rgba(67,38,102,.25)}
+.pin span{background:#fff;color:#1d1626;border:1px solid #e2dde9;border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:0 4px 14px rgba(46,26,73,.12)}
+.pin span b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;color:#432666}
+.pin.l{flex-direction:row-reverse}
+.pin.you i{background:#d9c8f5;color:#2e1a49;animation:pulse 2s ease-in-out infinite}
+.pin.you span{background:#432666;color:#fff;border-color:#432666}.pin.you span b{color:#d9c8f5}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(217,200,245,.35)}}
+@media(prefers-reduced-motion:reduce){.pin.you i{animation:none}}
+.keys{display:none!important;list-style:none;padding:0;margin:16px 0 0;gap:10px}
+.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.keys li i{width:30px;height:30px;border-radius:50%;background:var(--anth);color:#fff;font:600 14px/30px Inter,sans-serif;text-align:center;font-style:normal}
+.keys b{display:block}
+@media(max-width:860px){.show .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pin{transform:translate(-50%,-50%)!important}.pin span{display:none}.pin i{width:26px;height:26px;line-height:26px;font-size:13px}.keys{display:grid}}
+.split{background:var(--anth);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(80vh,720px)}
+.split .txt{padding:clamp(40px,6vw,88px) clamp(20px,4vw,56px) clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.split .kick{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;color:var(--acc);margin:0 0 10px}
+.split h2{font-size:clamp(46px,6vw,88px);line-height:.92;margin:0}
+.split .txt>p{color:#ece6f5;font-size:18px;margin:22px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips span{border:1px solid var(--lilac);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+.split .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.split figure{position:relative;margin:0;min-height:320px}
+.split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:-58px;top:clamp(24px,8vw,90px);width:150px;height:150px;border-radius:50%;background:#d9c8f5;color:#2e1a49;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:1}
+.badge small{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.split figcaption{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(46,26,73,.7);padding:4px 8px;border-radius:4px}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.split figure{order:-1;min-height:62vw}.badge{left:auto;right:16px;top:auto;bottom:-50px;width:120px;height:120px;font-size:21px}.split .txt{padding-top:64px}.split figcaption{right:auto;left:12px}}
+.stats{display:grid;gap:0;margin-top:26px;border-top:1px solid #6a5190}
+.stats div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #6a5190}
+.stats strong{white-space:nowrap;min-width:6.5ch;font-family:"Barlow Condensed",sans-serif;font-size:clamp(32px,3.2vw,42px);line-height:1;color:var(--acc)}
+.stats p{margin:0;font-size:15px;color:#ddd5ea;line-height:1.45}
+.stats p b{display:block;color:#fff;font-size:16px}
+@media(max-width:420px){.stats div{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* club */
+.club{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.crest{background:var(--anth);border-radius:14px;padding:clamp(18px,2.5vw,28px);text-align:center;color:#fff}
+.crest img{width:min(130px,70%);height:auto;margin:0 auto 16px}
+.crest p{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600;line-height:1.1;margin:0 auto;color:var(--acc)}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.teams div{background:var(--panel);border-radius:10px;padding:16px}
+.teams strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1;color:var(--pur)}
+.teams span{font-size:15px;color:var(--soft)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.pf{margin:0}.pf img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.pf figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.ph{aspect-ratio:16/9;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:12px}
+@media(max-width:900px){.club{grid-template-columns:minmax(0,1fr)}.crest{display:none}.teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.photos{grid-template-columns:minmax(0,1fr)}}
+.support{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid #6a5190;border-radius:12px;padding:18px}
+.support h3{margin-bottom:6px;color:var(--acc)}
+
+
+.teams{grid-template-columns:repeat(5,minmax(0,1fr))!important;margin-top:clamp(24px,3vw,36px)!important}
+.teams em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-bottom:2px}
+.teams .t1{background:var(--anth);color:#fff}.teams .t1 strong{color:var(--acc)}.teams .t1 em,.teams .t1 span{color:#ddd5ea}
+.club2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,52px)!important}
+.club2 h3{font-size:28px;margin-bottom:8px}
+.climb{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.climb li{background:var(--panel);border-radius:10px;padding:14px;display:flex;flex-direction:column}
+.climb li:nth-child(1){min-height:110px}.climb li:nth-child(2){min-height:135px}.climb li:nth-child(3){min-height:160px}.climb li:nth-child(4){min-height:185px}
+.climb li.now{background:var(--anth);color:#fff}.climb li.now em,.climb li.now span{color:#ddd5ea}
+.climb li.goal{background:transparent;border:2px dashed var(--lilac)}
+.climb em{font-style:normal;font-size:13px;color:var(--soft);margin-bottom:auto}
+.climb b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;margin-top:10px}
+.climb span{font-size:14px;color:var(--soft)}
+.hist{list-style:none;padding:0;margin:0;border-left:3px solid var(--line)}
+.hist li{position:relative;padding:0 0 14px 20px;display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:10px}
+.hist li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--lilac)}
+.hist li.star::before{background:var(--pur);border-color:var(--pur)}
+.hist b{font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1;color:var(--pur)}
+.hist span{font-size:15px}
+.hist li.star span{font-weight:600}
+@media(max-width:1100px){.teams{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:860px){.club2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))!important}.teams .t1{grid-column:1/-1}.climb{grid-template-columns:repeat(2,minmax(0,1fr))}.climb li{min-height:0!important}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
+.why div{background:var(--bg);border-radius:10px;padding:20px}
+.why h3{margin-bottom:6px;color:var(--pur)}
+.why p{font-size:15px;margin:0;color:var(--soft)}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.why{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal-band{background:var(--panel)}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.gal-head .ctl{display:flex;gap:8px}
+.gal-head button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px}
+.gal figure{flex:0 0 min(82%,760px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+
+/* tech */
+.tech{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.spec{list-style:none;padding:0;margin:0}
+.spec li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec li b{font-weight:600}
+.spec li span{color:var(--soft)}
+.tech img{border-radius:10px}
+@media(max-width:860px){.tech{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.spec li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* budget */
+.budget-band{background:var(--anth);color:#fff}
+.budget-band .lead,.budget-band p{color:#ddd5ea}
+.bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+.big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,8vw,92px);line-height:1;color:#fff}
+.big small{font-size:.4em;color:#ddd5ea;margin-left:6px}
+.rows{display:grid;gap:14px}
+.row .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px;flex-wrap:wrap}
+.row .bar{height:14px;background:#5a3f80;border-radius:7px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:#fff}
+.row.tbd .bar{background:repeating-linear-gradient(135deg,#5a3f80 0 8px,#674b8e 8px 16px)}
+.row.tbd .lab b{color:var(--acc)}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.pay div{border:1px solid #6a5190;border-radius:8px;padding:12px}
+.pay strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px}
+.pay span{font-size:14px;color:#ddd5ea}
+@media(max-width:860px){.bud{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pay{grid-template-columns:minmax(0,1fr)}}
+
+/* sponsors */
+.sp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:10px}
+.plan{background:var(--panel);border-radius:12px;padding:16px}
+.plan svg{width:100%;height:auto;display:block}
+.plan .note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.offers{display:grid;gap:14px}
+.offer{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.offer h3{grid-column:1}
+.offer .pr{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;grid-column:2;grid-row:1}
+.offer p{grid-column:1/-1;margin:4px 0 0;font-size:15px;color:var(--soft)}
+.offer.top{background:var(--anth);color:#fff;border-color:var(--anth)}
+.offer.top p{color:#ddd5ea}
+.offer.top .pr{color:var(--acc)}
+.offer .qty{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--pur)}
+.offer.top .qty{color:#d9c8f5}
+.total{margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--panel);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.total strong{font-family:"Barlow Condensed",sans-serif;font-size:32px;color:var(--pur)}
+.plus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.plus div{border-top:3px solid var(--lilac);padding-top:10px}
+.plus h3{margin-bottom:4px}
+.plus p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.sp,.plus{grid-template-columns:minmax(0,1fr)}}
+
+/* timeline */
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.steps li{position:relative;padding:28px 14px 0 0;border-top:4px solid var(--line)}
+.steps li.now{border-color:var(--pur)}
+.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--lilac)}
+.steps li.now::before{border-color:var(--pur);background:var(--pur)}
+.steps b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.steps em{font-style:normal;font-size:14px;color:var(--pur);font-weight:600}
+.steps p{font-size:15px;color:var(--soft);margin:4px 0 0}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:4px solid var(--line);padding:0 0 22px 24px}.steps li.now{border-color:var(--pur)}.steps li::before{top:0;left:-12px}}
+
+/* contact */
+.contact{background:var(--anth2);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact p{color:#ddd5ea}
+.card{background:#fff;color:#171b1e;border-radius:12px;padding:22px}
+.card dl{margin:0;display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:10px 14px}
+.card dt{color:#524a5e;font-size:14px}
+.card dd{margin:0;font-weight:600}
+.card .blank{color:#9a3b00;font-weight:500}
+@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--anth2);color:#b3aac0;border-top:1px solid #432666;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ===== version B interactive ===== */
+.hist2{display:grid;gap:12px}
+.hist2 .yrs{display:flex;flex-wrap:wrap;gap:8px}
+.hist2 .yrs button{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--lilac);background:var(--bg);color:var(--pur);font:700 20px "Barlow Condensed",sans-serif;cursor:pointer}
+.hist2 .yrs button[aria-pressed=true]{background:var(--anth);border-color:var(--anth);color:#fff}
+.hist2 .yrs button.star{border-color:var(--pur)}
+.hist2 .yrs button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.hist2 .card2{background:var(--panel);border-radius:12px;padding:18px}
+.hist2 .card2 b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--pur);margin-bottom:6px}
+.hist2 .card2 p{margin:0 0 8px}
+.hist2 .card2 small{font-size:13px;color:var(--soft)}
+.flipz>div{perspective:900px;background:none!important;padding:0!important;min-height:180px}
+.flipz button{all:unset;display:block;position:relative;width:100%;height:100%;min-height:180px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s}
+.flipz button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:10px}
+.flipz .on button,.flipz .demo button{transform:rotateY(180deg)}
+@media(hover:hover){.flipz>div:hover button{transform:rotateY(180deg)}}
+.flipz .fc,.flipz .bc{position:absolute;inset:0;border-radius:10px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.flipz .fc{background:var(--panel)}
+.flipz .t1 .fc{background:var(--anth);color:#fff}.flipz .t1 .fc strong{color:var(--acc)}.flipz .t1 .fc em,.flipz .t1 .fc span{color:#ddd5ea}
+.flipz .bc{background:var(--anth2);color:#fff;transform:rotateY(180deg);justify-content:center;gap:6px;font-size:14px}
+.flipz .bc .ph2{flex:1;border:2px dashed #6a5190;border-radius:8px;display:grid;place-items:center;color:#cfc4e0;font-size:13px;text-align:center;padding:6px}
+.flipz .fc .turn{margin-top:auto;font-size:12px;opacity:.7}
+@media(prefers-reduced-motion:reduce){.flipz button{transition:none}}
+.rig .pin{pointer-events:auto;cursor:pointer;border:0;background:none;padding:0;font:inherit;text-align:left}
+.rig .pin:focus-visible i{outline:3px solid #fff;outline-offset:2px}
+.rig .pin:hover span{border-color:#432666}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:760px){.keys{display:grid!important}}
+.keys button{all:unset;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;cursor:pointer;min-height:44px;align-items:center}
+.keys button:focus-visible{outline:3px solid var(--lilac)}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(23,12,38,.7);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg-box{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;max-width:820px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.dlg-box img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.dlg-txt{padding:24px}
+.dlg-txt h3{font-size:32px;color:var(--pur);margin-bottom:10px}
+.dlg-cap{font-size:13px;color:var(--soft)}
+.dlg-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--anth);color:#fff;font-size:24px;cursor:pointer;z-index:1}
+@media(max-width:640px){.dlg-box{grid-template-columns:minmax(0,1fr)}.dlg-box img{max-height:240px}}
+.ba-wrap{margin-top:clamp(28px,4vw,48px)}
+.ba-wrap h3{font-size:28px;margin-bottom:4px}
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-width:900px;margin-top:12px;user-select:none}
+.ba>img{width:100%;height:100%;object-fit:cover}
+.ba-before{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#e9e3f1 0 14px,#f3f0f7 14px 28px);clip-path:inset(0 50% 0 0);display:grid;place-items:center}
+.ba-before div{max-width:46%;margin-right:50%;text-align:center;color:#432666;padding:10px}
+.ba-before b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.ba-before span{font-size:13px}
+.ba-l,.ba-r{position:absolute;bottom:12px;background:rgba(46,26,73,.85);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.ba-l{left:12px}.ba-r{right:12px}
+.ba-bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba-bar i{position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:#432666;border:3px solid #fff;transform:translate(-50%,-50%)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible~.ba-bar i,.ba:has(input:focus-visible) .ba-bar i{outline:3px solid var(--lilac)}
+#plan [data-id]{cursor:pointer}
+#plan [data-id]:hover{fill:#fff}
+#plan [data-id]:focus-visible{outline:none;stroke:#ffc8ff;stroke-width:3}
+#plan [data-id].sel{fill:#fff;stroke:#d9c8f5;stroke-width:3}
+#plan [data-id].sold{fill:#8c7ea2}
+.pick{margin-top:12px;background:var(--anth);color:#fff;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.pick b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.pick .pp{font:700 30px "Barlow Condensed",sans-serif;color:var(--acc);grid-row:1;grid-column:2}
+.pick span{grid-column:1/-1;font-size:14px;color:#ddd5ea}
+.pick .st{display:inline-block;background:#d9c8f5;color:#2e1a49;font-weight:600;padding:2px 10px;border-radius:99px;font-size:13px}
+.pick .st.sold{background:#8c7ea2;color:#fff}
+.sim{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:16px}
+.sim label{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
+.sim label b{display:block;color:var(--ink);font-size:16px}
+.sim input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sim input:focus-visible{outline:3px solid var(--lilac)}
+.mock{margin-top:12px;aspect-ratio:3/1;background:linear-gradient(#3b4247,#2f3539);border-radius:4px;display:grid;place-items:center;box-shadow:inset 0 0 0 4px #24292c,0 6px 16px rgba(0,0,0,.2);overflow:hidden;padding:0 4%}
+.mock.wide{aspect-ratio:7/1}
+.mock span{color:#fff;font:700 clamp(22px,4vw,44px)/1 "Barlow Condensed",sans-serif;text-align:center;overflow-wrap:anywhere}
+.gauge{margin-top:16px}
+.g-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.g-top strong{font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.g-top span{color:#ddd5ea}
+.g-bar{height:16px;border-radius:8px;background:#5a3f80;overflow:hidden;margin-top:8px}
+.g-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9a6d8,#fff);border-radius:8px;transition:width 1.4s ease-out}
+.g-note{font-size:13px;margin:8px 0 0!important}
+.g-note .hyp{color:#9a3b00;background:#fff1e6}
+.hello{margin-top:14px;border:2px dashed #6a5190;border-radius:10px;padding:18px;text-align:center;color:#cfc4e0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.g-bar i{transition:none}}
+.flipz .bc .tp{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:8px}
+.flipz .bc>span:not(.ph2){color:#fff;font-size:14px}
+.hist li{transition:opacity .5s ease,transform .5s ease}.hist li.pre{opacity:0;transform:translateY(10px)}
+.why>div{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1.2),box-shadow .25s ease;border-top:4px solid var(--lilac)}.why>div.pre{opacity:0;transform:translateY(28px) scale(.96)}
+@media(hover:hover){.why>div:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(46,26,73,.15)}}
+.zoom{all:unset;display:block;cursor:zoom-in;border-radius:10px}
+.zoom:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(15,8,25,.92);display:grid;place-items:center;padding:clamp(12px,3vw,40px);cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:default}
+.lb .dlg-x{position:fixed;top:12px;right:12px;background:#fff;color:#2e1a49}
+</style>
+</head>
+<body>
+
+<div class="draft">Version de travail, à valider par le club. Les éléments marqués <span class="hyp">Hypothèse</span> sont à confirmer.</div>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="34" height="39"><b>FC Uffheim</b></a>
+    <div class="scroll">
+      <a href="#club">Le club</a>
+      <a href="#projet">Le projet</a>
+            <a href="#terrain">Le terrain</a>
+      <a href="#budget">Budget</a>
+      <a href="#partenaires">Partenaires</a>
+      <a href="#calendrier">Calendrier</a>
+    </div>
+    <a class="cta" href="#contact">Devenir partenaire</a>
+  </div>
+</nav>
+
+<header class="slider" id="top">
+  <div class="slides" id="slides">
+    <figure class="slide on"><img src="img/equipe1.jpg" alt="L'équipe 1 du FC Uffheim en maillots mauves, avec son staff"></figure>
+    <figure class="slide"><img src="img/visuel2.jpg" alt="Photomontage du projet de terrain vu dans sa longueur, le long du chemin, avec ses mâts d'éclairage"></figure>
+    <figure class="slide"><img src="img/visuel1.jpg" alt="Photomontage du projet de terrain de foot à 5 devant le club-house"></figure>
+  </div>
+  <div class="sl-in">
+    <img class="sl-logo" src="img/logo.png" alt="Logo du FC Uffheim" width="400" height="464">
+    <p class="slog">Tous unis sous les mêmes couleurs</p>
+    <h1>FC Uffheim</h1>
+    <p class="sl-txt">Un club de village, trois équipes seniors, des jeunes formés avec l'EJPS, et un nouveau projet : un terrain synthétique de foot à 5 pour jouer toute l'année.</p>
+    <div class="sl-kpis">
+      <div><strong data-count="3">3</strong><span>équipes seniors</span></div>
+      <div><strong>X</strong><span>équipes de jeunes <span class="hyp">À compléter</span></span></div>
+      <div><strong data-count="300">300</strong><span>licenciés</span></div>
+      <div class="pj"><strong>1 projet</strong><span>un terrain synthétique de foot à 5</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn a" href="#projet">Découvrir le projet</a>
+      <a class="btn g" href="#contact">Soutenir le club</a>
+    </div>
+    <div class="sl-foot">
+      <span id="slcap">L'équipe 1 du FC Uffheim · Photo : Philippe Bergdolt</span>
+      <div class="dots" id="dots" role="group" aria-label="Choisir la photo"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="club">
+  <div class="in club">
+    <div class="crest">
+      <img src="img/logo.png" alt="Logo du FC Uffheim : écusson lilas, inscription FC Uffheim et 1687" width="400" height="464">
+      <p>Tous unis sous les mêmes couleurs</p>
+    </div>
+    <div>
+      <h2>Le FC Uffheim, un club qui vit depuis 1945</h2>
+      <p class="lead">Né après la guerre, mis en sommeil puis relancé en 1971, le club fait aujourd'hui jouer trois équipes seniors et une école de foot, et forme ses jeunes avec l'EJPS, l'Entente des Jeunes du Pays de Sierentz.</p>
+    </div>
+  </div>
+
+  <div class="in">
+      <div class="teams flipz" id="teams"></div>
+      </div>
+  </div>
+
+  <div class="in club2">
+    <div>
+      <h3>L'équipe 1 vise le Régional 3</h3>
+      <p>Le club jouait encore en Régional 2 il y a une dizaine d'années. Son équipe première progresse chaque saison pour retrouver le niveau régional.</p>
+      <ol class="climb">
+        <li><em>2024-2025</em><b>4e</b><span>de District 1</span></li>
+        <li><em>2025-2026</em><b>3e</b><span>de District 1</span></li>
+        <li class="now"><em>Novembre 2026</em><b>1er</b><span>de sa poule de D1</span></li>
+        <li class="goal"><em>Objectif</em><b>R3</b><span>la montée en Régional 3</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>80 ans d'histoire</h3>
+      <ol class="hist">
+        <li><b>1945</b><span>Création du Football Club d'Uffheim</span></li>
+        <li><b>1949</b><span>Le club devient l'AS Uffheim</span></li>
+        <li><b>1954</b><span>Mise en sommeil du club</span></li>
+        <li><b>1971</b><span>Renaissance sous le nom de FC Uffheim</span></li>
+        <li class="star"><b>2012</b><span>Champion d'Alsace de Division 1, honoré par la commune</span></li>
+        <li><b>2022</b><span>Le club fête les 50 ans de sa renaissance</span></li>
+      </ol>
+    </div>
+  </div>
+
+</section>
+
+<section class="split" id="projet">
+  <div class="txt">
+    <p class="kick">Le projet</p>
+    <h2>Un terrain synthétique au cœur d'Uffheim</h2>
+    <p>Le FC Uffheim porte le projet d'un terrain de foot à 5 à côté de son club-house. S'il voit le jour grâce à ses partenaires, ce sera un nouvel outil pour ses 300 licenciés, des pitchouns aux seniors.</p>
+    <div class="stats">
+      <div><strong>540 m²</strong><p><b>de gazon synthétique</b>Pas de boue, pas de terrain fermé : de quoi jouer 12 mois sur 12, même après la pluie.</p></div>
+      <div><strong>6 mâts LED</strong><p><b>pour jouer le soir</b>Des entraînements et des matchs possibles après l'école ou le travail, même quand la nuit tombe à 17 h en hiver.</p></div>
+      <div><strong>10 ans</strong><p><b>de garantie</b>Sur la structure en acier galvanisé : un équipement fait pour durer.</p></div>
+    </div>
+    <div class="btns">
+      <a class="btn a" href="#detail">Découvrir le terrain</a>
+      <a class="btn g" href="#partenaires">Devenir partenaire</a>
+    </div>
+  </div>
+  <figure>
+    <div class="badge"><span><small>Le projet</small>pour Uffheim</span></div>
+    <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain de foot à 5 devant le club-house du FC Uffheim">
+    <figcaption>Photomontage Casal Sport</figcaption>
+  </figure>
+</section>
+
+
+<section class="band gal-band" id="pourquoi">
+  <div class="in">
+    <h2>Pourquoi ce terrain</h2>
+    <p class="lead">Un équipement compact, utilisable en soirée et par tous les temps, au service de tous les licenciés du club.</p>
+    <div class="why">
+      <div><h3>Les jeunes</h3><p>Un espace sûr et adapté pour les entraînements techniques des catégories jeunes, toute l'année.</p></div>
+      <div><h3>Toute l'année</h3><p>Le gazon synthétique et l'éclairage LED permettent de jouer l'hiver et en soirée, quand les terrains en herbe sont fermés.</p></div>
+      <div><h3>Les seniors</h3><p>De meilleures conditions d'entraînement pour les trois équipes, et pour l'équipe 1 qui vise le Régional 3.</p></div>
+      <div><h3>Le club</h3><p>Une nouvelle activité (foot à 5, tournois, événements) qui fait vivre le FC Uffheim et attire de nouveaux licenciés.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visuels">
+  <div class="in">
+    <div class="gal-head">
+      <div>
+        <h2>Le terrain en images</h2>
+        <p class="lead" style="margin:0">Photomontages sur le site d'Uffheim et simulations 3D du fournisseur.</p>
+      </div>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Image précédente">‹</button>
+        <button type="button" id="next" aria-label="Image suivante">›</button>
+      </div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galerie d'images du terrain"></div>
+  </div>
+</section>
+
+<section class="band show" id="detail">
+  <div class="in">
+    <div class="top">
+      <div>
+        <p class="kick">Le terrain en détail</p>
+        <h2>Un terrain synthétique au cœur d'Uffheim</h2>
+      </div>
+    </div>
+    <figure class="rig" id="rig">
+      <img src="img/3d-iso.jpg" alt="Rendu 3D du projet de terrain de foot à 5 : gazon, buts, filets de 6 m, mâts d'éclairage et palissades">
+    </figure>
+    <p class="hint">Cliquez sur un numéro pour découvrir chaque élément du terrain.</p>
+    <ol class="keys" id="keys"></ol>
+    <div class="ba-wrap">
+      <h3>Avant, après</h3>
+      <p>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
+      <div class="ba" id="ba">
+        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
+        <div class="ba-before" id="babefore"><div><b>Photo actuelle de l'emplacement</b><span>à fournir par le club : même point de vue que le photomontage</span></div></div>
+        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
+        <div class="ba-bar" id="babar"><i></i></div>
+        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="terrain">
+  <div class="in tech">
+    <div>
+      <h2>Un équipement professionnel, garanti</h2>
+      <p class="lead">Fourni et posé par Casal Sport (Altorf, 67), structure fabriquée par Metalu-Plast, certifiée ISO 9001. Terrain conforme au cahier des charges de la Fédération Française de Football.</p>
+      <ul class="spec">
+        <li><b>Dimensions</b><span>30 × 18 m, soit 540 m² de jeu</span></li>
+        <li><b>Gazon</b><span>Eurofield PUR S35, 35 mm, sur couche de souplesse Trocellen 12 mm (normes EN 15330 et NF P90-112)</span></li>
+        <li><b>Structure</b><span>Acier galvanisé thermolaqué : 2 frontons de 6 m de haut et 2 palissades de 30 m</span></li>
+        <li><b>Panneaux</b><span>Panneaux sandwich Monowall gris anthracite ou blanc, en partie basse tout autour</span></li>
+        <li><b>Buts et filets</b><span>2 buts 4 × 2 m, filets sans nœuds en rehausse sur tout le pourtour</span></li>
+        <li><b>Éclairage</b><span>6 mâts bipodes de 6,30 m avec projecteurs LED Speqtris (150 lm/W)</span></li>
+        <li><b>Accès</b><span>Porte de 1,5 × 2 m, accessible aux personnes à mobilité réduite</span></li>
+        <li><b>Garanties</b><span>Structure acier 10 ans ; gazon et buts 5 ou 10 ans <span class="hyp">À confirmer</span></span></li>
+      </ul>
+    </div>
+    <img src="img/3d-iso.jpg" alt="Rendu 3D en perspective du terrain de foot à 5 avec ses filets, ses buts et ses six mâts d'éclairage">
+  </div>
+</section>
+
+<section class="band budget-band" id="budget">
+  <div class="in">
+    <h2>Le budget</h2>
+    <p class="lead">Le devis du terrain est connu. La plateforme qui l'accueille et le raccordement électrique restent à chiffrer.</p>
+    <div class="bud">
+      <div>
+        <div class="big">94 760 €<small>TTC</small></div>
+        <p>Terrain fourni et posé : 78 967 € HT, TVA 20 % comprise. Devis Casal Sport n° 2158395 du 25 novembre 2026.</p>
+        <div class="pay">
+          <div><strong>30 %</strong><span>d'acompte à la commande, soit 28 428 €</span></div>
+          <div><strong>70 %</strong><span>à la facture, soit 66 332 €</span></div>
+          <div><strong>6–8 sem.</strong><span>de livraison et pose après commande</span></div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="lab"><span>Terrain, éclairage et pose (devis)</span><b>94 760 €</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="row tbd"><div class="lab"><span>Plateforme en enrobé, environ 32 × 20 m</span><b>à chiffrer</b></div><div class="bar"></div></div>
+        <div class="row tbd"><div class="lab"><span>Longrines béton (bureau d'études)</span><b>à chiffrer</b></div><div class="bar"></div></div>
+        <div class="row tbd"><div class="lab"><span>Câblage et coffret électrique de l'éclairage</span><b>à chiffrer</b></div><div class="bar"></div></div>
+        <p style="font-size:14px;margin-top:6px">Le coût total du projet sera donc supérieur au devis. Plan de financement (sponsors, subventions, fonds propres du club) <span class="hyp">Hypothèse</span> à préciser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partenaires">
+  <div class="in">
+    <h2>Votre marque sur le terrain</h2>
+    <p class="lead">Le terrain est entouré de panneaux pleins sur 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. Chacun de ces mètres peut porter le nom d'un partenaire, visible à chaque match, entraînement et tournoi.</p>
+    <div class="sp">
+      <div>
+        <div class="plan">
+          <svg id="plan" viewBox="0 0 660 448" aria-label="Plan du terrain vu de dessus : cliquez sur un panneau"></svg>
+          <p class="note">Cliquez sur un panneau pour voir sa taille, son prix et sa disponibilité. Découpage proposé, à valider avec Casal Sport.</p>
+        </div>
+        <div class="pick" id="pick" aria-live="polite"></div>
+        <div class="sim">
+          <label for="simname"><b>Essayez avec votre entreprise</b>Tapez votre nom, il s'affiche sur le panneau choisi.</label>
+          <input id="simname" type="text" maxlength="28" placeholder="Votre entreprise" autocomplete="organization">
+          <div class="mock" id="mock"><span id="mocktxt">Votre entreprise</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="offers" id="offers"></div>
+        <div class="total"><span>Si tous les emplacements sont pris</span><strong id="tot"></strong></div>
+        <p style="font-size:14px;color:var(--soft);margin-top:10px"><span class="hyp">Hypothèse</span> Tarifs et durée d'engagement (3 ans) indicatifs, à fixer par le comité du club.</p>
+      </div>
+    </div>
+    <div class="plus">
+      <div><h3>Visibilité locale</h3><p>Un panneau vu chaque semaine par les joueurs, les parents, les supporters et les visiteurs du club-house.</p></div>
+      <div><h3>Communication du club</h3><p>Votre logo sur les réseaux du club, et à l'inauguration si le projet aboutit. <span class="hyp">Hypothèse</span></p></div>
+      <div><h3>Avantage fiscal</h3><p>Le parrainage est une charge déductible ; un don en mécénat peut ouvrir droit à une réduction d'impôt de 60 % si le club y est éligible. <span class="hyp">À vérifier</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal-band" id="calendrier">
+  <div class="in">
+    <h2>Le calendrier</h2>
+    <p class="lead">Les dates après le devis dépendent de la collecte des financements. <span class="hyp">Hypothèse</span></p>
+    <ol class="steps">
+      <li><em>Novembre 2026</em><b>Devis reçu</b><p>Offre Casal Sport, valable 30 jours.</p></li>
+      <li class="now"><em>Hiver 2026–2027</em><b>Recherche de partenaires</b><p>Présentation du projet aux entreprises et aux collectivités.</p></li>
+      <li><em>À définir</em><b>Plateforme et réseaux</b><p>Enrobé, longrines béton et alimentation électrique.</p></li>
+      <li><em>Commande + 6 à 8 semaines</em><b>Pose du terrain</b><p>Livraison en une fois et montage par Casal Sport.</p></li>
+      <li><em>À définir</em><b>Inauguration</b><p>Avec les partenaires, les licenciés et les supporters.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <div>
+      <h2>Devenons partenaires</h2>
+      <p>Vous souhaitez soutenir le projet, réserver un emplacement ou simplement en savoir plus ? Contactez le responsable du projet au FC Uffheim, nous vous présenterons le terrain et les offres sur place.</p>
+      <div class="support">
+        <h3>Habitant, supporter ? Soutenez le projet</h3>
+        <p style="margin:0">Chaque don compte, même petit. Une cagnotte en ligne sera ouverte pour financer le terrain.</p>
+        <div class="gauge"><div class="g-top"><strong id="gnow">0 €</strong><span>collectés sur <b id="gobj"></b></span></div><div class="g-bar"><i id="gbar"></i></div><p class="g-note"><span class="hyp">Montant d'exemple</span> à mettre à jour par le club.</p></div>
+        <div class="hello">Module de don HelloAsso intégré ici dès que la cagnotte est créée.</div>
+      </div>
+    </div>
+    <div class="card">
+      <dl>
+        <dt>Contact</dt><dd>Rémi Muller<br><span style="font-weight:400;color:#524a5e">Vice-président du FC Uffheim, responsable du projet</span></dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33684569546">06 84 56 95 46</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:re.muller@sfr.fr">re.muller@sfr.fr</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button type="button" class="dlg-x" id="lbx" aria-label="Fermer">×</button>
+  <img id="lbimg" alt="">
+</div>
+<div class="dlg" id="dlg" hidden>
+  <div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlgt">
+    <button type="button" class="dlg-x" id="dlgx" aria-label="Fermer">×</button>
+    <img id="dlgimg" alt="">
+    <div class="dlg-txt"><h3 id="dlgt"></h3><p id="dlgp"></p><p class="dlg-cap">Photo : exemple de terrain réalisé par Casal Sport, ailleurs qu'à Uffheim.</p><a class="btn a" id="dlga" href="#partenaires" hidden>Voir les emplacements</a></div>
+  </div>
+</div>
+
+<footer class="band" style="padding-block:24px">
+  <div class="in"><span>FC Uffheim · Projet de terrain de foot à 5 synthétique</span><span>Visuels et données techniques : Casal Sport / Metalu-Plast</span></div>
+</footer>
+
+<script>
+{
+
+const sl=[...document.querySelectorAll('.slide')],caps=["L'équipe 1 du FC Uffheim · Photo : Philippe Bergdolt","Le projet de terrain le long du chemin, avec ses mâts d'éclairage · Photomontage Casal Sport","Le projet de terrain devant le club-house · Photomontage Casal Sport"];
+const dots=document.getElementById('dots');let cur=0,timer;
+dots.innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('');
+const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===cur));[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur));document.getElementById('slcap').textContent=caps[cur]};
+const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>show(cur+1),6000)};
+[...dots.children].forEach((b,k)=>b.onclick=()=>{show(k);auto()});
+auto();
+
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* compteurs */
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;if(RM)return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('fr-FR');if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)});
+
+/* cartes d'équipes */
+const teams=[
+ ['t1','Équipe 1','District 1','L\'équipe fanion, au plus haut niveau départemental','equipe1','Valentin Welker'],
+ ['','Équipe 2','District 4','L\'équipe réserve','equipe2','Aurélien Bisel'],
+ ['','Équipe 3','District 7','Pour que chacun ait sa place','equipe3','Frédéric Hauss'],
+ ['','École de foot','U7 et U9','Environ 60 pitchouns au club (janvier 2026)','pitchouns'],
+ ['','Jeunes','U10 à U19','En entente avec l\'EJPS']
+];
+const T=document.getElementById('teams');
+T.innerHTML=teams.map(t=>`<div class="${t[0]}"><button type="button" aria-label="${t[1]}, ${t[2]} : retourner la carte"><span class="fc"><em>${t[1]}</em><strong>${t[2]}</strong><span>${t[3]}</span><span class="turn">Retourner ↻</span></span><span class="bc">${t[4]?`<img class="tp" src="img/${t[4]}.jpg" alt="${t[1]} du FC Uffheim">`:`<span class="ph2">Photo de l'équipe à venir</span>`}<span>Entraîneur : ${t[5]||'à compléter'}</span></span></button></div>`).join('');
+T.querySelectorAll('button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
+/* frise : les dates apparaissent une à une */
+const hl=[...document.querySelectorAll('.hist li')];
+if(!RM&&hl.length){hl.forEach(li=>li.classList.add('pre'));const hio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hio.disconnect();hl.forEach((li,i)=>setTimeout(()=>li.classList.remove('pre'),200+i*450))}},{threshold:.5});hio.observe(document.querySelector('.hist'))}
+/* pourquoi ce terrain : les cases montent une à une */
+const wy=[...document.querySelectorAll('.why>div')];
+if(!RM&&wy.length){wy.forEach(d=>d.classList.add('pre'));const wio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){wio.disconnect();wy.forEach((d,i)=>setTimeout(()=>d.classList.remove('pre'),150+i*250))}},{threshold:.4});wio.observe(document.querySelector('.why'))}
+/* démo : les cartes se retournent une à une à l'arrivée, puis reviennent */
+const cards=[...T.children];
+const demo=()=>{cards.forEach((c,i)=>{setTimeout(()=>c.classList.add('demo'),i*300);setTimeout(()=>c.classList.remove('demo'),1900+i*300)})};
+if(!RM){const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tio.disconnect();setTimeout(demo,400)}},{threshold:.6});tio.observe(T)}
+
+/* points cliquables */
+const pins=[
+ [50,42,'Gazon synthétique','35 mm, sur 540 m²','ex-gazon','Gazon Eurofield PUR S35 : fibres de 35 mm lestées de 14 kg de sable par m², posées sur une couche de souplesse Trocellen de 12 mm conforme aux exigences de la FFF (normes EN 15330 et NF P90-112). Ligne médiane et lignes de but tracées.'],
+ [66,9,'Filets de 6 m','derrière les buts','ex-filets','Derrière chaque but, un fronton de 6 m de haut : panneaux pleins en bas, puis filets sans nœuds à mailles de 120 mm, renforcés autour des buts. Les côtés reçoivent aussi une rehausse de filets : le ballon reste sur le terrain.'],
+ [16.5,25,'6 mâts LED','pour jouer le soir','ex-eclairage','6 mâts bipodes de 6,30 m équipés de projecteurs LED Speqtris : 150 lumens par watt, 76 000 heures de durée de vie, garantie constructeur de 5 ans. Un éclairage asymétrique pensé pour le sport.'],
+ [20.5,64,'2 buts 4 × 2 m','sur les frontons','ex-but','Deux buts de 4 × 2 m en acier galvanisé thermolaqué blanc, avec arceaux renforcés et filets de fond noirs.'],
+ [68,62,'Votre marque ici','sur les palissades de 30 m','ex-palissade','Tout autour du terrain, des panneaux pleins de 1 m de haut : deux palissades de 30 m et deux frontons de 18 m. C\'est là que les noms de nos partenaires seraient affichés, visibles à chaque match et chaque entraînement.',1]
+];
+const rig=document.getElementById('rig');
+rig.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button type="button" class="pin r${p[6]?' you':''}" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button>`).join(''));
+document.getElementById('keys').innerHTML=pins.map((p,i)=>`<li><button type="button" data-i="${i}"><i>${i+1}</i><span><b>${p[2]}</b>${p[3]}</span></button></li>`).join('');
+const dlg=document.getElementById('dlg');let lastF=null;
+const openD=i=>{const p=pins[i];lastF=document.activeElement;document.getElementById('dlgimg').src=`img/${p[4]}.jpg`;document.getElementById('dlgimg').alt=p[2];document.getElementById('dlgt').textContent=p[2];document.getElementById('dlgp').textContent=p[5];document.getElementById('dlga').hidden=!p[6];dlg.hidden=false;document.getElementById('dlgx').focus()};
+const closeD=()=>{dlg.hidden=true;lastF&&lastF.focus()};
+document.querySelectorAll('#rig .pin,#keys button').forEach(b=>b.onclick=()=>openD(+b.dataset.i));
+document.getElementById('dlgx').onclick=closeD;
+document.getElementById('dlga').onclick=()=>{dlg.hidden=true};
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeD()});
+
+/* avant / après */
+const br=document.getElementById('barange');
+const setBA=v=>{document.getElementById('babefore').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.getElementById('babar').style.left=v+'%'};
+br.oninput=()=>setBA(+br.value);setBA(50);
+
+/* collecte : mettre à jour ces deux montants */
+const COLLECTE=32000, OBJECTIF=94760;
+document.getElementById('gobj').textContent=OBJECTIF.toLocaleString('fr-FR')+' €';
+const gn=document.getElementById('gnow');
+const runG=()=>{document.getElementById('gbar').style.width=Math.min(100,COLLECTE/OBJECTIF*100)+'%';if(RM){gn.textContent=COLLECTE.toLocaleString('fr-FR')+' €';return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);gn.textContent=Math.round(COLLECTE*(1-(1-k)**3)).toLocaleString('fr-FR')+' €';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const gio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){runG();gio.disconnect()}},{threshold:.4});gio.observe(document.querySelector('.gauge'));
+
+const imgs=[
+ ['visuel1','Photomontage côté club-house, sur le site d\'Uffheim'],
+ ['visuel2','Photomontage le long du chemin, avec les mâts d\'éclairage'],
+ ['nuit','Simulation de nuit : les 6 mâts LED éclairent tout le terrain (décor non contractuel)'],
+ ['dessus-nuit','Vue de dessus de nuit : surface de jeu, surfaces de but et ligne médiane'],
+ ['3d-iso','Rendu 3D : frontons de 6 m derrière les buts, palissades sur les côtés'],
+ ['nuit-pano','Simulation panoramique de nuit (décor non contractuel)'],
+ ['3d-cote','Rendu 3D de côté avec la porte d\'accès PMR']
+];
+const g=document.getElementById('gal');
+g.innerHTML=imgs.map(([f,c])=>`<figure><button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"></button><figcaption>${c}</figcaption></figure>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');let lbF=null;
+const lbClose=()=>{lb.hidden=true;lbi.src='';lbF&&lbF.focus()};
+g.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});
+document.getElementById('lbx').onclick=lbClose;
+lb.addEventListener('click',e=>{if(e.target!==lbi)lbClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbClose()});
+const step=d=>{const w=g.firstElementChild.getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const offers=[
+ {id:'n',t:'Partenaire principal',p:15000,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus un fronton complet (2 panneaux de 7 m) et la mise en avant à l\'inauguration.',c:'#d9c8f5'},
+ {id:'f',t:'Panneau fronton',p:3000,q:2,d:'Environ 7 × 1 m à côté d\'un but, face au jeu : l\'emplacement le plus vu.',c:'#2b8a3e'},
+ {id:'p',t:'Panneau palissade',p:1200,q:20,d:'Environ 3 × 1 m le long des côtés, visible depuis le chemin et le club-house.',c:'#7cc68a'}
+];
+const eur=n=>n.toLocaleString('fr-FR')+' €';
+document.getElementById('offers').innerHTML=offers.map(o=>`<div class="offer${o.top?' top':''}"><h3>${o.t}</h3><span class="pr">${eur(o.p)}</span><span class="qty">${o.q} emplacement${o.q>1?'s':''}</span><p>${o.d}</p></div>`).join('');
+document.getElementById('tot').textContent=eur(offers.reduce((s,o)=>s+o.p*o.q,0));
+
+/* plan SVG : 30 x 18 m -> 540 x 324 px, origine (50,48) */
+const s=18,X=60,Y=60,W=30*s,H=18*s,b=16;
+let v=`<rect x="${X-50}" y="${Y-56}" width="${W+100}" height="${H+112}" rx="6" fill="#432666"/>`;
+v+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#2f8f3e"/>`;
+for(let i=0;i<10;i+=2)v+=`<rect x="${X+i*W/10}" y="${Y}" width="${W/10}" height="${H}" fill="#35994a"/>`;
+v+=`<g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><line x1="${X+W/2}" y1="${Y}" x2="${X+W/2}" y2="${Y+H}"/><circle cx="${X+W/2}" cy="${Y+H/2}" r="40"/><rect x="${X}" y="${Y+H/2-90}" width="80" height="180"/><rect x="${X+W-80}" y="${Y+H/2-90}" width="80" height="180"/></g>`;
+const goal=(x)=>`<rect x="${x}" y="${Y+H/2-36}" width="10" height="72" fill="#fff"/>`;
+v+=goal(X-10)+goal(X+W);
+/* emplacements : palissades nord/sud (10 x 3 m), frontons gauche (principal) / droit (2 x 7 m) */
+const SOLD={}; /* ex. SOLD['PN-3']='Boulangerie Muller' */
+const spots=[];
+for(let i=0;i<10;i++){spots.push({id:'PN-'+(i+1),x:X+i*3*s+1,y:Y-b-4,w:3*s-2,h:b,t:'Panneau palissade nord n° '+(i+1),d:'3 × 1 m',p:1200});spots.push({id:'PS-'+(i+1),x:X+i*3*s+1,y:Y+H+4,w:3*s-2,h:b,t:'Panneau palissade sud n° '+(i+1),d:'3 × 1 m',p:1200})}
+const h7=7*s;
+spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Fronton ouest, côté nord',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:15000,main:1});
+spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:15000,main:1});
+spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Fronton est, côté nord',d:'7 × 1 m, face au jeu',p:3000});
+spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton est, côté sud',d:'7 × 1 m, face au jeu',p:3000});
+v+=spots.map(o=>`<rect data-id="${o.id}" class="${SOLD[o.id]?'sold':''}" tabindex="0" role="button" aria-label="${o.t}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.main?'#ffffff':'#d9c8f5'}" stroke="#2e1a49"/>`).join('');
+v+='<g id="simtext"></g>';
+const lab=(x,y,t,a='middle',c='#fff')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="${c}">${t}</text>`;
+v+=lab(X+W/2,Y-b-12,'Palissade 30 m · 10 panneaux de 3 m');
+v+=lab(X+W/2,Y+H+b+24,'Palissade 30 m · 10 panneaux de 3 m');
+v+=`<g transform="translate(${X-b-20},${Y+H/2}) rotate(-90)">${lab(0,0,'Fronton 18 m · partenaire principal')}</g>`;
+v+=`<g transform="translate(${X+W+b+20},${Y+H/2}) rotate(90)">${lab(0,0,'Fronton 18 m · 2 panneaux de 7 m')}</g>`;
+v+=lab(X+W/2,Y+H/2-52,'Surface de jeu 540 m²');
+const svg=document.getElementById('plan');
+svg.innerHTML=v;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selId='PN-5';
+const nameIn=document.getElementById('simname');
+const drawSim=()=>{const o=spots.find(z=>z.id===selId);const n=(nameIn.value.trim()||'Votre entreprise');document.getElementById('mocktxt').textContent=n;document.getElementById('mock').classList.toggle('wide',o.h>o.w);
+ const g=document.getElementById('simtext');const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;
+ g.innerHTML=`<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="#2e1a49" pointer-events="none">${esc(n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n)}</text>`};
+const pick=id=>{selId=id;const o=spots.find(z=>z.id===id);svg.querySelectorAll('[data-id]').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));const sold=SOLD[id];
+ document.getElementById('pick').innerHTML=`<b>${o.t}</b><span class="pp">${o.p.toLocaleString('fr-FR')} €</span><span>${o.d}${o.main?' (prix de l\'offre complète)':' · engagement 3 ans'}</span><span><span class="st${sold?' sold':''}">${sold?'Réservé par '+esc(sold):'Libre'}</span></span>`;drawSim()};
+svg.querySelectorAll('[data-id]').forEach(r=>{r.addEventListener('click',()=>pick(r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r.dataset.id)}})});
+nameIn.addEventListener('input',drawSim);
+pick(selId);
+}
+</script>
+</body>
+</html>

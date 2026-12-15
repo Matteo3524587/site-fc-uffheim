@@ -337,12 +337,24 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #plan [data-id]:focus-visible{outline:none;stroke:#ffc8ff;stroke-width:3}
 #plan [data-id].sel{fill:#fff;stroke:#d9c8f5;stroke-width:3}
 #plan [data-id].sold{fill:#8c7ea2}
-.pick{margin-top:12px;background:var(--anth);color:#fff;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
-.pick b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
-.pick .pp{font:700 30px "Barlow Condensed",sans-serif;color:var(--acc);grid-row:1;grid-column:2}
-.pick span{grid-column:1/-1;font-size:14px;color:#ddd5ea}
-.pick .st{display:inline-block;background:#d9c8f5;color:#2e1a49;font-weight:600;padding:2px 10px;border-radius:99px;font-size:13px}
-.pick .st.sold{background:#8c7ea2;color:#fff}
+.pick{margin-top:12px;background:var(--anth);color:#fff;border-radius:12px;padding:16px 18px}
+.pk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.pk-h b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.pk-n{background:#d9c8f5;color:#2e1a49;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.pk-l{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+.pk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(217,200,245,.25)}
+.pk-l b{display:block;font-weight:600;font-size:15px}
+.pk-l em{display:block;font-style:normal;font-size:13px;color:#d9c8f5}
+.pk-l strong{font:700 20px "Barlow Condensed",sans-serif;color:#d9c8f5;white-space:nowrap}
+.pk-x{width:32px;height:32px;border-radius:50%;border:1px solid #d9c8f5;background:transparent;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.pk-x:hover{background:#d9c8f5;color:#2e1a49}
+.pk-x:focus-visible,.pk-c:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+.pk-t{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #d9c8f5;padding-top:10px;margin-top:2px}
+.pk-t span{font:700 20px "Barlow Condensed",sans-serif}
+.pk-t strong{font:700 32px "Barlow Condensed",sans-serif;color:#d9c8f5}
+.pk-f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;font-size:13px;color:#ddd5ea}
+.pk-c{background:transparent;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:600 13px Inter,sans-serif;min-height:32px}
+.pk-e{margin:4px 0 0;color:#ddd5ea;font-size:14px}
 .sim{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:16px}
 .sim label{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
 .sim label b{display:block;color:var(--ink);font-size:16px}
@@ -634,7 +646,7 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
     <div class="bud">
       <div>
         <div class="big">94 760 €<small>TTC</small></div>
-        <p>Terrain fourni et posé : 78 967 € HT, TVA 20 % comprise. Devis Casal Sport n° 2158395 du 25 novembre 2026.</p>
+        <p>Terrain fourni et posé : 78 967 € HT, TVA 20 % comprise.</p>
         <div class="pay">
           <div><strong>30 %</strong><span>d'acompte à la commande, soit 28 428 €</span></div>
           <div><strong>70 %</strong><span>à la facture, soit 66 332 €</span></div>
@@ -646,7 +658,7 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
         <div class="row tbd"><div class="lab"><span>Plateforme en enrobé, environ 32 × 20 m</span><b>à chiffrer</b></div><div class="bar"></div></div>
         <div class="row tbd"><div class="lab"><span>Longrines béton (bureau d'études)</span><b>à chiffrer</b></div><div class="bar"></div></div>
         <div class="row tbd"><div class="lab"><span>Câblage et coffret électrique de l'éclairage</span><b>à chiffrer</b></div><div class="bar"></div></div>
-        <p style="font-size:14px;margin-top:6px">Le coût total du projet sera donc supérieur au devis. Plan de financement (sponsors, subventions, fonds propres du club) <span class="hyp">Hypothèse</span> à préciser.</p>
+        <p style="font-size:14px;margin-top:6px">Le coût total du projet sera donc supérieur au devis. Son financement s'appuierait sur les partenaires, les subventions et les fonds propres du club.</p>
       </div>
     </div>
   </div>
@@ -660,11 +672,11 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
       <div>
         <div class="plan">
           <svg id="plan" viewBox="0 0 660 448" aria-label="Plan du terrain vu de dessus : cliquez sur un panneau"></svg>
-          <p class="note">Cliquez sur un panneau pour voir sa taille, son prix et sa disponibilité. Découpage proposé, à valider avec Casal Sport.</p>
+          <p class="note">Cliquez sur un ou plusieurs panneaux pour composer votre sélection ; cliquez à nouveau pour en retirer un. Découpage proposé, à valider avec Casal Sport.</p>
         </div>
         <div class="pick" id="pick" aria-live="polite"></div>
         <div class="sim">
-          <label for="simname"><b>Essayez avec votre entreprise</b>Tapez votre nom, il s'affiche sur le panneau choisi.</label>
+          <label for="simname"><b>Essayez avec votre entreprise</b>Tapez votre nom, il s'affiche sur les panneaux choisis.</label>
           <input id="simname" type="text" maxlength="28" placeholder="Votre entreprise" autocomplete="organization">
           <div class="mock" id="mock"><span id="mocktxt">Votre entreprise</span></div>
         </div>
@@ -832,10 +844,12 @@ ht.innerHTML=two+two.replace(/<button /g,'<button tabindex="-1" aria-hidden="tru
 ht.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});})();
 
 
+/* PRIX DES EMPLACEMENTS : à modifier ici (hypothèses) */
+const PRIX={principal:15000,fronton:3000,palissade:1200};
 const offers=[
- {id:'n',t:'Partenaire principal',p:15000,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus un fronton complet (2 panneaux de 7 m) et la mise en avant à l\'inauguration.',c:'#d9c8f5'},
- {id:'f',t:'Panneau fronton',p:3000,q:2,d:'Environ 7 × 1 m à côté d\'un but, face au jeu : l\'emplacement le plus vu.',c:'#2b8a3e'},
- {id:'p',t:'Panneau palissade',p:1200,q:20,d:'Environ 3 × 1 m le long des côtés, visible depuis le chemin et le club-house.',c:'#7cc68a'}
+ {id:'n',t:'Partenaire principal',p:PRIX.principal,q:1,top:1,d:'Le terrain porterait votre nom (« Terrain Votre-Entreprise »), plus un fronton complet (2 panneaux de 7 m) et la mise en avant à l\'inauguration.',c:'#d9c8f5'},
+ {id:'f',t:'Panneau fronton',p:PRIX.fronton,q:2,d:'Environ 7 × 1 m à côté d\'un but, face au jeu : l\'emplacement le plus vu.',c:'#2b8a3e'},
+ {id:'p',t:'Panneau palissade',p:PRIX.palissade,q:20,d:'Environ 3 × 1 m le long des côtés, visible depuis le chemin et le club-house.',c:'#7cc68a'}
 ];
 const eur=n=>n.toLocaleString('fr-FR')+' €';
 document.getElementById('offers').innerHTML=offers.map(o=>`<div class="offer${o.top?' top':''}"><h3>${o.t}</h3><span class="pr">${eur(o.p)}</span><span class="qty">${o.q} emplacement${o.q>1?'s':''}</span><p>${o.d}</p></div>`).join('');
@@ -846,18 +860,18 @@ const s=18,X=60,Y=60,W=30*s,H=18*s,b=16;
 let v=`<rect x="${X-50}" y="${Y-56}" width="${W+100}" height="${H+112}" rx="6" fill="#432666"/>`;
 v+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#2f8f3e"/>`;
 for(let i=0;i<10;i+=2)v+=`<rect x="${X+i*W/10}" y="${Y}" width="${W/10}" height="${H}" fill="#35994a"/>`;
-v+=`<g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><line x1="${X+W/2}" y1="${Y}" x2="${X+W/2}" y2="${Y+H}"/><circle cx="${X+W/2}" cy="${Y+H/2}" r="40"/><rect x="${X}" y="${Y+H/2-90}" width="80" height="180"/><rect x="${X+W-80}" y="${Y+H/2-90}" width="80" height="180"/></g>`;
+v+=`<g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><line x1="${X+W/2}" y1="${Y}" x2="${X+W/2}" y2="${Y+H}"/><circle cx="${X+W/2}" cy="${Y+H/2}" r="3" fill="#fff"/><rect x="${X}" y="${Y+H/2-90}" width="80" height="180"/><rect x="${X+W-80}" y="${Y+H/2-90}" width="80" height="180"/></g>`;
 const goal=(x)=>`<rect x="${x}" y="${Y+H/2-36}" width="10" height="72" fill="#fff"/>`;
 v+=goal(X-10)+goal(X+W);
 /* emplacements : palissades nord/sud (10 x 3 m), frontons gauche (principal) / droit (2 x 7 m) */
 const SOLD={}; /* ex. SOLD['PN-3']='Boulangerie Muller' */
 const spots=[];
-for(let i=0;i<10;i++){spots.push({id:'PN-'+(i+1),x:X+i*3*s+1,y:Y-b-4,w:3*s-2,h:b,t:'Panneau palissade nord n° '+(i+1),d:'3 × 1 m',p:1200});spots.push({id:'PS-'+(i+1),x:X+i*3*s+1,y:Y+H+4,w:3*s-2,h:b,t:'Panneau palissade sud n° '+(i+1),d:'3 × 1 m',p:1200})}
+for(let i=0;i<10;i++){spots.push({id:'PN-'+(i+1),x:X+i*3*s+1,y:Y-b-4,w:3*s-2,h:b,t:'Panneau palissade nord n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade});spots.push({id:'PS-'+(i+1),x:X+i*3*s+1,y:Y+H+4,w:3*s-2,h:b,t:'Panneau palissade sud n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade})}
 const h7=7*s;
-spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Fronton ouest, côté nord',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:15000,main:1});
-spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:15000,main:1});
-spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Fronton est, côté nord',d:'7 × 1 m, face au jeu',p:3000});
-spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton est, côté sud',d:'7 × 1 m, face au jeu',p:3000});
+spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Fronton ouest, côté nord',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
+spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
+spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Panneau fronton est n° 1',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
+spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Panneau fronton est n° 2',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
 v+=spots.map(o=>`<rect data-id="${o.id}" class="${SOLD[o.id]?'sold':''}" tabindex="0" role="button" aria-label="${o.t}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.main?'#ffffff':'#d9c8f5'}" stroke="#2e1a49"/>`).join('');
 v+='<g id="simtext"></g>';
 const lab=(x,y,t,a='middle',c='#fff')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="${c}">${t}</text>`;
@@ -869,16 +883,27 @@ v+=lab(X+W/2,Y+H/2-52,'Surface de jeu 540 m²');
 const svg=document.getElementById('plan');
 svg.innerHTML=v;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let selId='PN-5';
+/* sélection de plusieurs panneaux */
+const sel=new Set(['PN-5']);
 const nameIn=document.getElementById('simname');
-const drawSim=()=>{const o=spots.find(z=>z.id===selId);const n=(nameIn.value.trim()||'Votre entreprise');document.getElementById('mocktxt').textContent=n;document.getElementById('mock').classList.toggle('wide',o.h>o.w);
- const g=document.getElementById('simtext');const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;
- g.innerHTML=`<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="#2e1a49" pointer-events="none">${esc(n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n)}</text>`};
-const pick=id=>{selId=id;const o=spots.find(z=>z.id===id);svg.querySelectorAll('[data-id]').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));const sold=SOLD[id];
- document.getElementById('pick').innerHTML=`<b>${o.t}</b><span class="pp">${o.p.toLocaleString('fr-FR')} €</span><span>${o.d}${o.main?' (prix de l\'offre complète)':' · engagement 3 ans'}</span><span><span class="st${sold?' sold':''}">${sold?'Réservé par '+esc(sold):'Libre'}</span></span>`;drawSim()};
-svg.querySelectorAll('[data-id]').forEach(r=>{r.addEventListener('click',()=>pick(r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r.dataset.id)}})});
+const order=id=>spots.findIndex(z=>z.id===id);
+const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];let main=false;
+ ids.forEach(id=>{const o=spots.find(z=>z.id===id);if(o.main){if(!main){main=true;out.push({ids:['FG-1','FG-2'],t:'Offre partenaire principal',d:'Nom du terrain + fronton ouest complet (2 panneaux de 7 m)',p:PRIX.principal})}}else out.push({ids:[id],t:o.t,d:o.d,p:o.p})});return out};
+const drawSim=()=>{const n=(nameIn.value.trim()||'Votre entreprise');document.getElementById('mocktxt').textContent=n;
+ const last=spots.find(z=>z.id===[...sel].pop());document.getElementById('mock').classList.toggle('wide',!!last&&last.h>last.w);
+ document.getElementById('simtext').innerHTML=[...sel].map(id=>{const o=spots.find(z=>z.id===id);const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;
+  return `<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${fs}" fill="#2e1a49" pointer-events="none">${esc(n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n)}</text>`}).join('')};
+const render=()=>{svg.querySelectorAll('[data-id]').forEach(r=>{r.classList.toggle('sel',sel.has(r.dataset.id));r.setAttribute('aria-pressed',sel.has(r.dataset.id))});
+ const it=items(),tot=it.reduce((t,x)=>t+x.p,0),nb=[...sel].length;const pk=document.getElementById('pick');
+ pk.innerHTML=it.length?`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">${nb} panneau${nb>1?'x':''}</span></div><ul class="pk-l">${it.map(x=>`<li><span><b>${x.t}</b><em>${x.d}</em></span><strong>${eur(x.p)}</strong><button type="button" class="pk-x" data-ids="${x.ids.join(',')}" aria-label="Retirer ${x.t}">×</button></li>`).join('')}</ul><div class="pk-t"><span>Total</span><strong>${eur(tot)}</strong></div><div class="pk-f"><span>Engagement 3 ans · tarifs indicatifs</span><button type="button" class="pk-c" id="pkclear">Tout retirer</button></div>`
+  :`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">0 panneau</span></div><p class="pk-e">Cliquez sur un panneau du plan pour l'ajouter.</p>`;
+ pk.querySelectorAll('.pk-x').forEach(b=>b.onclick=()=>{b.dataset.ids.split(',').forEach(i=>sel.delete(i));render()});
+ const c=document.getElementById('pkclear');if(c)c.onclick=()=>{sel.clear();render()};
+ drawSim()};
+const toggle=id=>{if(SOLD[id])return;const o=spots.find(z=>z.id===id);const grp=o.main?['FG-1','FG-2']:[id];const on=sel.has(id);grp.forEach(g=>{if(on)sel.delete(g);else{sel.delete(g);sel.add(g)}});render()};
+svg.querySelectorAll('[data-id]').forEach(r=>{r.addEventListener('click',()=>toggle(r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(r.dataset.id)}})});
 nameIn.addEventListener('input',drawSim);
-pick(selId);
+render();
 }
 </script>
 </body>

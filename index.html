@@ -335,10 +335,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #plan [data-id]:hover{fill:#fff}
 #plan [data-id]:focus-visible{outline:none;stroke:#ffc8ff;stroke-width:3}
 #plan [data-id].sel{fill:#fff;stroke:#d9c8f5;stroke-width:3}
-#plan [data-id].sold{fill:#8c7ea2;cursor:not-allowed}
+#plan [data-id].sold{fill:#c62828;cursor:not-allowed}
 .plan-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0 0}
 .plan-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #2e1a49}
-.pk-sold{margin:8px 0 0;background:#8c7ea2;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px}
+.pk-sold{margin:8px 0 0;background:#c62828;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px}
 .pick{margin-top:12px;background:var(--anth);color:#fff;border-radius:12px;padding:16px 18px}
 .pk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
 .pk-h b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -893,7 +893,7 @@ svg.innerHTML=v;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* sélection de plusieurs panneaux */
 const sel=new Set(['PN-5'].filter(i=>!SOLD[i]));let soldMsg='';
-{const nS=Object.keys(SOLD).length,nT=spots.length;document.getElementById('planleg').innerHTML=`<span><i style="background:#d9c8f5"></i>Libre</span><span><i style="background:#fff"></i>Votre sélection</span><span><i style="background:#8c7ea2"></i>Déjà réservé${nS?` (${nS} sur ${nT})`:''}</span>`;
+{const nS=Object.keys(SOLD).length,nT=spots.length;document.getElementById('planleg').innerHTML=`<span><i style="background:#d9c8f5"></i>Libre</span><span><i style="background:#fff"></i>Votre sélection</span><span><i style="background:#c62828"></i>Déjà réservé${nS?` (${nS} sur ${nT})`:''}</span>`;
  svg.querySelectorAll('[data-id]').forEach(r=>{if(SOLD[r.dataset.id])r.setAttribute('aria-label',r.getAttribute('aria-label')+', déjà réservé par '+SOLD[r.dataset.id])})}
 const nameIn=document.getElementById('simname');
 const order=id=>spots.findIndex(z=>z.id===id);

@@ -635,7 +635,7 @@ body.pB .pk-l li{grid-template-columns:minmax(0,1fr) 36px}
   <div class="txt">
     <p class="kick">Le projet</p>
     <h2>Un terrain synthétique au cœur d'Uffheim</h2>
-    <p>Le FC Uffheim porte le projet d'un terrain de foot à 5 à côté de son club-house. S'il voit le jour grâce à ses partenaires, ce sera un nouvel outil pour ses 300 licenciés, des pitchouns aux seniors.</p>
+    <p>Le FC Uffheim porte le projet d'un terrain de foot à 5 à côté de son club-house. S'il voit le jour grâce à ses partenaires, ce sera un nouvel outil pour ses 300 licenciés, des pitchounes aux seniors.</p>
     <div class="stats">
       <div><strong>540 m²</strong><p><b>de gazon synthétique</b>Pas de boue, pas de terrain impraticable : de quoi jouer 12 mois sur 12, même après la pluie.</p></div>
       <div><strong>6 mâts LED</strong><p><b>pour jouer le soir</b>Des entraînements et des matchs possibles après l'école ou le travail, même quand la nuit tombe à 17 h en hiver.</p></div>
@@ -843,9 +843,9 @@ const teams=[
  ['t1','Équipe 1','District 1','L\'équipe fanion, au plus haut niveau départemental','equipe1','Valentin Welker'],
  ['','Équipe 2','District 4','L\'équipe réserve','equipe2','Aurélien Bisel'],
  ['','Équipe 3','District 7','Pour que chacun ait sa place','equipe3','Frédéric Hauss'],
- ['','École de foot','U7 et U9','Environ 60 pitchouns au club (janvier 2026)','pitchouns'],
+ ['','École de foot','U7 et U9','Environ 60 pitchounes au club (janvier 2026)','pitchouns'],
  ['','Jeunes','U10 à U19','En entente avec l\'EJPS','jeunes','','sans-entraineur'],
- ['tall','Le club','300 licenciés','De pitchoun à vétéran','','','club']
+ ['tall','Le club','300 licenciés','De pitchoune à vétéran','','','club']
 ];
 const T=document.getElementById('teams');
 T.innerHTML=teams.map(t=>`<div class="${t[0]}"><button type="button" aria-label="${t[1]}, ${t[2]} : retourner la carte"><span class="fc"><em>${t[1]}</em><strong>${t[2]}</strong><span>${t[3]}</span><span class="turn">Retourner ↻</span></span><span class="bc">${t[4]?`<img class="tp" src="img/${t[4]}.jpg" alt="${t[1]} du FC Uffheim">`:`<span class="ph2">${t[6]?'Photo du club à venir':'Photo de l\'équipe à venir'}</span>`}${t[6]?'':`<span>Entraîneur : ${t[5]||'à compléter'}</span>`}</span></button></div>`).join('');

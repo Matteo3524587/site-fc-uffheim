@@ -433,26 +433,26 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 @media (prefers-reduced-motion:reduce){.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom[aria-hidden=true]{display:none}}
 @media (max-width:760px){.ba2{grid-template-columns:minmax(0,1fr)}.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom{width:70vw}.hreel .zoom[aria-hidden=true]{display:none}.hreel::before,.hreel::after{display:none}}
 
-/* caractéristiques techniques en 2 colonnes */
-#detail .spec-t{font-size:26px;margin:clamp(28px,4vw,44px) 0 12px;color:#432666}
-.specg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.sc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.sc:hover,.sc.on{border-color:#432666;box-shadow:0 6px 18px rgba(46,26,73,.10)}
-.sc:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
-.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sc-h i{flex:0 0 32px;height:32px;border-radius:50%;background:#432666;color:#fff;font:700 15px/32px Inter,sans-serif;text-align:center;font-style:normal}
-.sc-h b{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:#2e1a49}
+/* caractéristiques techniques en 2 colonnes, couleurs du club */
+#detail .spec-t{font-size:26px;margin:clamp(28px,4vw,44px) 0 12px;color:var(--pur)}
+.specg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#432666;color:#fff;border-radius:14px;padding:16px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sc:hover,.sc.on{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,26,73,.25)}
+.sc.on{box-shadow:0 0 0 3px #d9c8f5,0 8px 20px rgba(46,26,73,.25)}
+.sc:focus-visible{outline:3px solid #d9c8f5;outline-offset:3px}
+.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sc-h i{flex:0 0 32px;height:32px;border-radius:50%;background:#d9c8f5;color:#432666;font:700 15px/32px Inter,sans-serif;text-align:center;font-style:normal}
+.sc-h b{font:700 24px/1.1 "Barlow Condensed",sans-serif;color:#fff}
 .sc dl{margin:0}
-.sc dl div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
-.sc dt{font-weight:600}
-.sc dd{margin:0;color:var(--soft)}
-.sc.you{background:#432666;border-color:#432666}
-.sc.you .sc-h i{background:#fff;color:#432666}
-.sc.you .sc-h b,.sc.you dt{color:#fff}
-.sc.you dd{color:#d9c8f5}
-.sc.you dl div{border-top-color:rgba(255,255,255,.2)}
+.sc dl div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid rgba(217,200,245,.25);font-size:15px}
+.sc dt{color:#d9c8f5}
+.sc dd{margin:0;color:#fff;font-weight:600}
+.sc.you{background:#d9c8f5;color:#2e1a49}
+.sc.you .sc-h i{background:#432666;color:#fff}
+.sc.you .sc-h b,.sc.you dd{color:#2e1a49}
+.sc.you dt{color:#432666}
+.sc.you dl div{border-top-color:rgba(67,38,102,.2)}
 @media(max-width:760px){.specg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.sc dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body class="dtB">
@@ -614,12 +614,12 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
     <ol class="keys" id="keys"></ol>
     <h3 class="spec-t">Caractéristiques techniques</h3>
     <div class="specg" aria-label="Caractéristiques techniques">
-      <button type="button" class="sc" data-i="0"><span class="sc-h"><i>1</i><b>Gazon synthétique</b></span><dl><div><dt>Surface</dt><dd>30 × 18 m, soit 540 m² de jeu</dd></div><div><dt>Gazon</dt><dd>Eurofield PUR S35, fibres de 35 mm lestées de sable</dd></div><div><dt>Sous-couche</dt><dd>Trocellen 12 mm (normes EN 15330 et NF P90-112)</dd></div><div><dt>Tracés</dt><dd>Ligne médiane, point central et surfaces de but</dd></div></dl></button>
-      <button type="button" class="sc" data-i="1"><span class="sc-h"><i>2</i><b>Structure et filets</b></span><dl><div><dt>Matériau</dt><dd>Acier galvanisé thermolaqué</dd></div><div><dt>Frontons</dt><dd>2 frontons de 6 m de haut, derrière les buts</dd></div><div><dt>Palissades</dt><dd>2 palissades de 30 m</dd></div><div><dt>Panneaux</dt><dd>Sandwich Monowall gris anthracite ou blanc, en partie basse</dd></div><div><dt>Filets</dt><dd>Sans nœuds, mailles de 120 mm, en rehausse tout autour</dd></div></dl></button>
-      <button type="button" class="sc" data-i="2"><span class="sc-h"><i>3</i><b>6 mâts LED</b></span><dl><div><dt>Mâts</dt><dd>6 mâts bipodes de 6,30 m</dd></div><div><dt>Projecteurs</dt><dd>LED Speqtris, éclairage asymétrique</dd></div><div><dt>Rendement</dt><dd>150 lumens par watt</dd></div><div><dt>Durée de vie</dt><dd>76 000 heures</dd></div></dl></button>
-      <button type="button" class="sc" data-i="3"><span class="sc-h"><i>4</i><b>2 buts</b></span><dl><div><dt>Dimensions</dt><dd>4 × 2 m</dd></div><div><dt>Matériau</dt><dd>Acier galvanisé thermolaqué blanc</dd></div><div><dt>Finition</dt><dd>Arceaux renforcés, filets de fond noirs</dd></div><div><dt>Pose</dt><dd>Intégrés aux frontons</dd></div></dl></button>
-      <button type="button" class="sc" data-i="4"><span class="sc-h"><i>5</i><b>Porte d'accès</b></span><dl><div><dt>Dimensions</dt><dd>1,5 m de large × 2 m de haut</dd></div><div><dt>Partie basse</dt><dd>Panneau plein, comme le reste du terrain</dd></div><div><dt>Partie haute</dt><dd>Treillis soudé en acier galvanisé</dd></div><div><dt>Usage</dt><dd>Accès technique et accès PMR, ouverture vers l'extérieur</dd></div></dl></button>
-      <button type="button" class="sc you" data-i="5"><span class="sc-h"><i>6</i><b>Votre marque ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades de 30 m et frontons de 18 m</dd></div><div><dt>Visibilité</dt><dd>À chaque match et chaque entraînement</dd></div><div><dt>Offres</dt><dd>Voir le plan des emplacements plus bas</dd></div></dl></button>
+      <button type="button" class="sc" data-i="0"><span class="sc-h"><i>1</i><b>Gazon synthétique</b></span><dl><div><dt>Surface</dt><dd>30 × 18 m (540 m²)</dd></div><div><dt>Gazon</dt><dd>Eurofield PUR S35, 35 mm</dd></div><div><dt>Sous-couche</dt><dd>Trocellen 12 mm</dd></div></dl></button>
+      <button type="button" class="sc" data-i="1"><span class="sc-h"><i>2</i><b>Structure et filets</b></span><dl><div><dt>Matériau</dt><dd>Acier galvanisé thermolaqué</dd></div><div><dt>Frontons</dt><dd>2 × 6 m de haut</dd></div><div><dt>Palissades</dt><dd>2 × 30 m</dd></div></dl></button>
+      <button type="button" class="sc" data-i="2"><span class="sc-h"><i>3</i><b>6 mâts LED</b></span><dl><div><dt>Mâts</dt><dd>6 × 6,30 m</dd></div><div><dt>Projecteurs</dt><dd>LED Speqtris</dd></div><div><dt>Rendement</dt><dd>150 lumens par watt</dd></div></dl></button>
+      <button type="button" class="sc" data-i="3"><span class="sc-h"><i>4</i><b>2 buts</b></span><dl><div><dt>Dimensions</dt><dd>4 × 2 m</dd></div><div><dt>Matériau</dt><dd>Acier thermolaqué blanc</dd></div><div><dt>Pose</dt><dd>Intégrés aux frontons</dd></div></dl></button>
+      <button type="button" class="sc" data-i="4"><span class="sc-h"><i>5</i><b>Porte d'accès</b></span><dl><div><dt>Dimensions</dt><dd>1,5 × 2 m</dd></div><div><dt>Accès</dt><dd>PMR et technique</dd></div><div><dt>Ouverture</dt><dd>Vers l'extérieur</dd></div></dl></button>
+      <button type="button" class="sc you" data-i="5"><span class="sc-h"><i>6</i><b>Votre marque ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades et frontons</dd></div><div><dt>Visibilité</dt><dd>Matchs et entraînements</dd></div><div><dt>Offres</dt><dd>Voir plus bas</dd></div></dl></button>
     </div>
   </div>
 </section>

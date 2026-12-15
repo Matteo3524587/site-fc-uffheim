@@ -323,7 +323,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ba-wrap h3{font-size:28px;margin-bottom:4px}
 .ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-width:900px;margin-top:12px;user-select:none}
 .ba>img{width:100%;height:100%;object-fit:cover}
-.ba-before{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#e9e3f1 0 14px,#f3f0f7 14px 28px);clip-path:inset(0 50% 0 0);display:grid;place-items:center}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.ba-before img{width:100%;height:100%;object-fit:cover;display:block}
 .ba-before div{max-width:46%;margin-right:50%;text-align:center;color:#432666;padding:10px}
 .ba-before b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
 .ba-before span{font-size:13px}
@@ -564,7 +564,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
       <div class="ba" id="ba">
         <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
-        <div class="ba-before" id="babefore"><div><b>Photo actuelle de l'emplacement</b><span>à fournir par le club : même point de vue que le photomontage</span></div></div>
+        <div class="ba-before" id="babefore"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house"></div>
         <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
         <div class="ba-bar" id="babar"><i></i></div>
         <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">

@@ -861,7 +861,10 @@ if(!RM&&wy.length){wy.forEach(d=>d.classList.add('pre'));const wio=new Intersect
 /* démo : les cartes se retournent une à une à l'arrivée, puis reviennent */
 const cards=[...T.children];
 const demo=()=>{cards.forEach((c,i)=>{setTimeout(()=>c.classList.add('demo'),i*300);setTimeout(()=>c.classList.remove('demo'),1900+i*300)})};
-if(!RM){const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tio.disconnect();setTimeout(demo,400)}},{threshold:.6});tio.observe(T)}
+const MOB=matchMedia('(max-width:600px)').matches;
+if(!RM&&!MOB){const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tio.disconnect();setTimeout(demo,400)}},{threshold:.6});tio.observe(T)}
+/* mobile : chaque carte se retourne quand elle passe au milieu de l'écran, puis revient en la quittant */
+if(MOB){const mio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});cards.filter(c=>!c.classList.contains('tall')).forEach(c=>mio.observe(c))}
 
 /* points cliquables */
 const pins=[

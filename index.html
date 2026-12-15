@@ -528,6 +528,9 @@ body.hC .hb .btns{justify-content:center}
 body.hC .sl-foot{width:100%;text-align:left}
 @media(max-width:600px){body.hC .slider h1.hb-t{font-size:clamp(40px,12vw,60px)}}
 
+/* accueil : hauteur fixe de la légende pour que le diaporama ne change pas de taille */
+#slcap{display:block;min-height:3em;line-height:1.5}
+@media(max-width:760px){#slcap{flex:1 1 100%}}
 /* mobile : section projet sans les chiffres (Mattéo 15/12) */
 @media(max-width:600px){#partenaires .plus{display:none}}
 @media(max-width:600px){#projet .stats{display:none}}

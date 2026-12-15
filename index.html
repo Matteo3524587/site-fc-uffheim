@@ -427,6 +427,8 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 
 .eq-ctl button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font:700 18px/1 Inter,sans-serif;cursor:pointer}
 .eq-ctl button:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+/* mobile : la croix de la fiche se range en tête de la colonne +, −, ⟲ */
+@media(max-width:760px){body.dtB .rig-card .rig-x{top:12px;right:12px;width:38px;height:38px;background:#fff;color:#432666;font:700 20px/1 Inter,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:4}body.dtB .rig:has(.rig-card:not([hidden])) .rig-ctl{top:56px}body.dtB .rig-card:not([hidden]){padding-right:16px}}
 
 /* galerie : 2 avant/après + bande défilante */
 #galB{margin-top:18px}

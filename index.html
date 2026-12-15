@@ -163,7 +163,7 @@ nav .cta{background:var(--acc);color:#2e1a49;font-weight:600;text-decoration:non
 .support h3{margin-bottom:6px;color:var(--acc)}
 
 
-.teams{grid-template-columns:repeat(5,minmax(0,1fr))!important;margin-top:clamp(24px,3vw,36px)!important}
+.teams{grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:clamp(24px,3vw,36px)!important}
 .teams em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-bottom:2px}
 .teams .t1{background:var(--anth);color:#fff}.teams .t1 strong{color:var(--acc)}.teams .t1 em,.teams .t1 span{color:#ddd5ea}
 .club2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,52px)!important}
@@ -522,6 +522,13 @@ body.hC .hb-sub{margin:16px auto 0;max-width:56ch}
 body.hC .hb .btns{justify-content:center}
 body.hC .sl-foot{width:100%;text-align:left}
 @media(max-width:600px){body.hC .slider h1.hb-t{font-size:clamp(40px,12vw,60px)}}
+
+/* 6e carte : le club */
+.flipz .tall .fc{background:#d9c8f5;color:#2e1a49}.flipz .tall .fc strong{color:#432666;font-size:30px}.flipz .tall .fc em,.flipz .tall .fc span{color:#432666}
+.flipz .bc .bc-txt{font:700 20px/1.2 "Barlow Condensed",sans-serif;color:#fff;text-align:center;padding:4px}
+/* frise : 2012 en or (choix de Mattéo 15/12) */
+.hist li.star::before{background:#f2b705!important;border-color:#f2b705!important}
+.hist li.star b{color:#d99a00}
 </style>
 </head>
 <body class="dtB hB hC">
@@ -823,10 +830,11 @@ const teams=[
  ['','Équipe 2','District 4','L\'équipe réserve','equipe2','Aurélien Bisel'],
  ['','Équipe 3','District 7','Pour que chacun ait sa place','equipe3','Frédéric Hauss'],
  ['','École de foot','U7 et U9','Environ 60 pitchouns au club (janvier 2026)','pitchouns'],
- ['','Jeunes','U10 à U19','En entente avec l\'EJPS']
+ ['','Jeunes','U10 à U19','En entente avec l\'EJPS'],
+ ['tall','Le club','300 licenciés','De pitchoun à vétéran','','','club']
 ];
 const T=document.getElementById('teams');
-T.innerHTML=teams.map(t=>`<div class="${t[0]}"><button type="button" aria-label="${t[1]}, ${t[2]} : retourner la carte"><span class="fc"><em>${t[1]}</em><strong>${t[2]}</strong><span>${t[3]}</span><span class="turn">Retourner ↻</span></span><span class="bc">${t[4]?`<img class="tp" src="img/${t[4]}.jpg" alt="${t[1]} du FC Uffheim">`:`<span class="ph2">Photo de l'équipe à venir</span>`}<span>Entraîneur : ${t[5]||'à compléter'}</span></span></button></div>`).join('');
+T.innerHTML=teams.map(t=>`<div class="${t[0]}"><button type="button" aria-label="${t[1]}, ${t[2]} : retourner la carte"><span class="fc"><em>${t[1]}</em><strong>${t[2]}</strong><span>${t[3]}</span><span class="turn">Retourner ↻</span></span><span class="bc">${t[4]?`<img class="tp" src="img/${t[4]}.jpg" alt="${t[1]} du FC Uffheim">`:`<span class="ph2">${t[6]?'Photo du club à venir':'Photo de l\'équipe à venir'}</span>`}${t[6]?'':`<span>Entraîneur : ${t[5]||'à compléter'}</span>`}</span></button></div>`).join('');
 T.querySelectorAll('button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
 /* frise : les dates apparaissent une à une */
 const hl=[...document.querySelectorAll('.hist li')];

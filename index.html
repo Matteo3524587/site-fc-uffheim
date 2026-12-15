@@ -817,7 +817,7 @@ const A=[[0,0.05,0],[15,4.8,-3.5],[-12,6.6,-8.6],[-15.5,1.2,0],[-15.2,1.4,7.9],[
 const pinEls=[...rigEl.querySelectorAll('.pin')];
 const place=()=>{if(!R)return;pinEls.forEach((b,i)=>{const q=R.project(...A[i]);b.style.left=q.x+'px';b.style.top=q.y+'px';b.classList.toggle('off',!q.ok)})};
 const fail=()=>{document.body.classList.remove('dtB');card.hidden=true};
-const get=()=>ld||(ld=import('./js/terrain3d.js').then(m=>{R=m.init(document.getElementById('rig3d'));R.onDraw(place);R.draw();place()}).catch(e=>{fail();throw e}));
+const get=()=>ld||(ld=import('./js/terrain3d.js').then(m=>{R=m.init(document.getElementById('rig3d'));window.fcSetSign=(t,i)=>R.setSign(t,i);if(window.__sign)R.setSign(...window.__sign);R.onDraw(place);R.draw();place()}).catch(e=>{fail();throw e}));
 const go=i=>{const p=pins[i];pinEls.forEach((b,k)=>b.classList.toggle('on',k===i));rigEl.classList.add('zoomed');
  document.getElementById('rigt').textContent=p[2];document.getElementById('rigp').textContent=p[5];document.getElementById('riga').hidden=!p[6];card.hidden=false;get().then(()=>R.fly(V[i]))};
 const home=()=>{pinEls.forEach(b=>b.classList.remove('on'));rigEl.classList.remove('zoomed');card.hidden=true;R&&R.fly('ensemble')};
@@ -918,7 +918,7 @@ const order=id=>spots.findIndex(z=>z.id===id);
 const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];let main=false;
  ids.forEach(id=>{const o=spots.find(z=>z.id===id);if(o.main){if(!main){main=true;out.push({ids:['FG-1','FG-2'],t:'Offre partenaire principal',d:'Nom du terrain + fronton ouest complet (2 panneaux de 7 m)',p:PRIX.principal})}}else out.push({ids:[id],t:o.t,d:o.d,p:o.p})});return out};
 let LOGO=null;
-const drawSim=()=>{const n=(nameIn.value.trim()||'Votre entreprise');document.getElementById('mocktxt').textContent=n;
+const drawSim=()=>{const n=(nameIn.value.trim()||'Votre entreprise');window.__sign=[nameIn.value.trim(),LOGO];window.fcSetSign&&window.fcSetSign(...window.__sign);document.getElementById('mocktxt').textContent=n;
  const mk=document.getElementById('mock'),mi=document.getElementById('mockimg');mk.classList.toggle('logo',!!LOGO);mi.hidden=!LOGO;if(LOGO)mi.src=LOGO;
  const last=spots.find(z=>z.id===[...sel].pop());mk.classList.toggle('wide',!!last&&last.h>last.w);
  document.getElementById('simtext').innerHTML=[...sel].map(id=>{const o=spots.find(z=>z.id===id);const cx=o.x+o.w/2,cy=o.y+o.h/2;const vert=o.h>o.w;const fs=vert?11:9;

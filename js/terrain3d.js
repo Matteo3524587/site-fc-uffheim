@@ -90,11 +90,18 @@ export function init(canvas){
  }
 
  // --- emplacement partenaire « Votre marque ici » sur la palissade avant (x 4,5 à 7,5)
- {const cv=document.createElement('canvas');cv.width=1024;cv.height=400;const g=cv.getContext('2d');
-  const paint=()=>{g.setLineDash([]);g.fillStyle='#432666';g.fillRect(0,0,1024,400);g.strokeStyle='#d9c8f5';g.lineWidth=14;g.setLineDash([36,22]);g.strokeRect(22,22,980,356);
-   g.fillStyle='#ffffff';g.font='700 118px "Barlow Condensed", "Arial Narrow", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('VOTRE MARQUE ICI',512,205)};
+ let setSign=()=>{};
+ {const cv=document.createElement('canvas');cv.width=1024;cv.height=400;const g=cv.getContext('2d');let sTxt='',sImg=null;
+  const fit=(txt,max,w)=>{let f=max;do{g.font=`700 ${f}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`;f-=4}while(g.measureText(txt).width>w&&f>30);};
+  const paint=()=>{g.setLineDash([]);g.textAlign='center';g.textBaseline='middle';
+   if(sImg){g.fillStyle='#ffffff';g.fillRect(0,0,1024,400);const k=Math.min(940/sImg.width,330/sImg.height);const w=sImg.width*k,h=sImg.height*k;g.drawImage(sImg,512-w/2,200-h/2,w,h);return}
+   if(sTxt){g.fillStyle='#432666';g.fillRect(0,0,1024,400);g.fillStyle='#ffffff';fit(sTxt,190,920);g.fillText(sTxt,512,208);return}
+   g.fillStyle='#432666';g.fillRect(0,0,1024,400);g.strokeStyle='#d9c8f5';g.lineWidth=14;g.setLineDash([36,22]);g.strokeRect(22,22,980,356);g.setLineDash([]);
+   g.fillStyle='#ffffff';g.font='700 118px "Barlow Condensed", "Arial Narrow", Arial, sans-serif';g.fillText('VOTRE MARQUE ICI',512,205)};
   paint();const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;
-  if(document.fonts)document.fonts.load('700 118px "Barlow Condensed"').then(()=>{paint();t.needsUpdate=true;r.render&&setTimeout(()=>draw&&draw(),0)}).catch(()=>{});
+  const redraw=()=>{paint();t.needsUpdate=true;setTimeout(()=>draw&&draw(),0)};
+  if(document.fonts)document.fonts.load('700 118px "Barlow Condensed"').then(redraw).catch(()=>{});
+  setSign=(txt,src)=>{sTxt=(txt||'').trim();if(!src){sImg=null;redraw();return}const im=new Image();im.onload=()=>{sImg=im;redraw()};im.src=src};
   for(const side of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.9,1.05),new THREE.MeshStandardMaterial({map:t,roughness:.6}));
    m.position.set(6,.6,HW+side*.036);m.rotation.y=side>0?0:Math.PI;add(m,false)}}
  // --- frontons (bouts) avec but intégré et porte
@@ -191,6 +198,7 @@ export function init(canvas){
   onDraw(f){subs.push(f)},
   project(x,y,z){const v=new THREE.Vector3(x,y,z).project(cam);return {x:(v.x+1)/2*canvas.clientWidth,y:(1-v.y)/2*canvas.clientHeight,ok:v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05}},
   set(p,t){cam.position.set(...p);ctl.target.set(...t);ctl.update()},
-  setFov(f){cam.fov=f;cam.updateProjectionMatrix();draw()}
+  setFov(f){cam.fov=f;cam.updateProjectionMatrix();draw()},
+  setSign(txt,src){setSign(txt,src)}
  };
 }

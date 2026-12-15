@@ -336,7 +336,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #plan [data-id]:hover{fill:#fff}
 #plan [data-id]:focus-visible{outline:none;stroke:#ffc8ff;stroke-width:3}
 #plan [data-id].sel{fill:#fff;stroke:#d9c8f5;stroke-width:3}
-#plan [data-id].sold{fill:#8c7ea2}
+#plan [data-id].sold{fill:#8c7ea2;cursor:not-allowed}
+.plan-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0 0}
+.plan-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #2e1a49}
+.pk-sold{margin:8px 0 0;background:#8c7ea2;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px}
 .pick{margin-top:12px;background:var(--anth);color:#fff;border-radius:12px;padding:16px 18px}
 .pk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
 .pk-h b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -673,6 +676,7 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
         <div class="plan">
           <svg id="plan" viewBox="0 0 660 448" aria-label="Plan du terrain vu de dessus : cliquez sur un panneau"></svg>
           <p class="note">Cliquez sur un ou plusieurs panneaux pour composer votre sélection ; cliquez à nouveau pour en retirer un. Découpage proposé, à valider avec Casal Sport.</p>
+          <p class="plan-leg" id="planleg"></p>
         </div>
         <div class="pick" id="pick" aria-live="polite"></div>
         <div class="sim">
@@ -864,7 +868,11 @@ v+=`<g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><line x1="${X+W/
 const goal=(x)=>`<rect x="${x}" y="${Y+H/2-36}" width="10" height="72" fill="#fff"/>`;
 v+=goal(X-10)+goal(X+W);
 /* emplacements : palissades nord/sud (10 x 3 m), frontons gauche (principal) / droit (2 x 7 m) */
-const SOLD={}; /* ex. SOLD['PN-3']='Boulangerie Muller' */
+/* PANNEAUX VENDUS : ajouter une ligne par panneau vendu, avec le nom du partenaire.
+   Codes : PN-1 à PN-10 (palissade nord), PS-1 à PS-10 (palissade sud), FD-1 / FD-2 (fronton est), FG-1 + FG-2 (partenaire principal).
+   Exemple : 'PN-4':'Boulangerie Muller', */
+const SOLD={
+};
 const spots=[];
 for(let i=0;i<10;i++){spots.push({id:'PN-'+(i+1),x:X+i*3*s+1,y:Y-b-4,w:3*s-2,h:b,t:'Panneau palissade nord n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade});spots.push({id:'PS-'+(i+1),x:X+i*3*s+1,y:Y+H+4,w:3*s-2,h:b,t:'Panneau palissade sud n° '+(i+1),d:'3 × 1 m',p:PRIX.palissade})}
 const h7=7*s;
@@ -872,7 +880,8 @@ spots.push({id:'FG-1',x:X-b-12,y:Y,w:b,h:h7-2,t:'Fronton ouest, côté nord',d:'
 spots.push({id:'FG-2',x:X-b-12,y:Y+H-h7+2,w:b,h:h7-2,t:'Fronton ouest, côté sud',d:'7 × 1 m, inclus dans l\'offre partenaire principal',p:PRIX.principal,main:1});
 spots.push({id:'FD-1',x:X+W+12,y:Y,w:b,h:h7-2,t:'Panneau fronton est n° 1',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
 spots.push({id:'FD-2',x:X+W+12,y:Y+H-h7+2,w:b,h:h7-2,t:'Panneau fronton est n° 2',d:'7 × 1 m, face au jeu',p:PRIX.fronton});
-v+=spots.map(o=>`<rect data-id="${o.id}" class="${SOLD[o.id]?'sold':''}" tabindex="0" role="button" aria-label="${o.t}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.main?'#ffffff':'#d9c8f5'}" stroke="#2e1a49"/>`).join('');
+v+=spots.map(o=>`<rect data-id="${o.id}" class="${SOLD[o.id]?'sold':''}" tabindex="0" role="button" aria-label="${o.t}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#d9c8f5" stroke="#2e1a49"/>`).join('');
+v+=spots.filter(o=>SOLD[o.id]).map(o=>{const cx=o.x+o.w/2,cy=o.y+o.h/2,vert=o.h>o.w,n=SOLD[o.id];return `<text x="${cx}" y="${cy}" transform="${vert?`rotate(-90 ${cx} ${cy})`:''}" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${vert?11:9}" fill="#fff" pointer-events="none">${n.length>(vert?22:10)?n.slice(0,vert?21:9)+'…':n}</text>`}).join('');
 v+='<g id="simtext"></g>';
 const lab=(x,y,t,a='middle',c='#fff')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="${c}">${t}</text>`;
 v+=lab(X+W/2,Y-b-12,'Palissade 30 m · 10 panneaux de 3 m');
@@ -884,7 +893,9 @@ const svg=document.getElementById('plan');
 svg.innerHTML=v;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* sélection de plusieurs panneaux */
-const sel=new Set(['PN-5']);
+const sel=new Set(['PN-5'].filter(i=>!SOLD[i]));let soldMsg='';
+{const nS=Object.keys(SOLD).length,nT=spots.length;document.getElementById('planleg').innerHTML=`<span><i style="background:#d9c8f5"></i>Libre</span><span><i style="background:#fff"></i>Votre sélection</span><span><i style="background:#8c7ea2"></i>Déjà réservé${nS?` (${nS} sur ${nT})`:''}</span>`;
+ svg.querySelectorAll('[data-id]').forEach(r=>{if(SOLD[r.dataset.id])r.setAttribute('aria-label',r.getAttribute('aria-label')+', déjà réservé par '+SOLD[r.dataset.id])})}
 const nameIn=document.getElementById('simname');
 const order=id=>spots.findIndex(z=>z.id===id);
 const items=()=>{const ids=[...sel].sort((x,y)=>order(x)-order(y));const out=[];let main=false;
@@ -897,10 +908,11 @@ const render=()=>{svg.querySelectorAll('[data-id]').forEach(r=>{r.classList.togg
  const it=items(),tot=it.reduce((t,x)=>t+x.p,0),nb=[...sel].length;const pk=document.getElementById('pick');
  pk.innerHTML=it.length?`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">${nb} panneau${nb>1?'x':''}</span></div><ul class="pk-l">${it.map(x=>`<li><span><b>${x.t}</b><em>${x.d}</em></span><strong>${eur(x.p)}</strong><button type="button" class="pk-x" data-ids="${x.ids.join(',')}" aria-label="Retirer ${x.t}">×</button></li>`).join('')}</ul><div class="pk-t"><span>Total</span><strong>${eur(tot)}</strong></div><div class="pk-f"><span>Engagement 3 ans · tarifs indicatifs</span><button type="button" class="pk-c" id="pkclear">Tout retirer</button></div>`
   :`<div class="pk-h"><b>Votre sélection</b><span class="pk-n">0 panneau</span></div><p class="pk-e">Cliquez sur un panneau du plan pour l'ajouter.</p>`;
+ if(soldMsg)pk.insertAdjacentHTML('beforeend',`<p class="pk-sold" role="status">${soldMsg}</p>`);
  pk.querySelectorAll('.pk-x').forEach(b=>b.onclick=()=>{b.dataset.ids.split(',').forEach(i=>sel.delete(i));render()});
  const c=document.getElementById('pkclear');if(c)c.onclick=()=>{sel.clear();render()};
  drawSim()};
-const toggle=id=>{if(SOLD[id])return;const o=spots.find(z=>z.id===id);const grp=o.main?['FG-1','FG-2']:[id];const on=sel.has(id);grp.forEach(g=>{if(on)sel.delete(g);else{sel.delete(g);sel.add(g)}});render()};
+const toggle=id=>{if(SOLD[id]){const o=spots.find(z=>z.id===id);soldMsg=`${o.t} est déjà réservé par ${esc(SOLD[id])}.`;render();soldMsg='';return}const o=spots.find(z=>z.id===id);const grp=o.main?['FG-1','FG-2']:[id];const on=sel.has(id);grp.forEach(g=>{if(on)sel.delete(g);else{sel.delete(g);sel.add(g)}});render()};
 svg.querySelectorAll('[data-id]').forEach(r=>{r.addEventListener('click',()=>toggle(r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(r.dataset.id)}})});
 nameIn.addEventListener('input',drawSim);
 render();

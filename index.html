@@ -307,7 +307,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rig .pin:focus-visible i{outline:3px solid #fff;outline-offset:2px}
 .rig .pin:hover span{border-color:#432666}
 .hint{font-size:14px;color:var(--soft);margin:10px 0 0}
-@media(max-width:760px){.keys{display:grid!important}}
 .keys button{all:unset;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;cursor:pointer;min-height:44px;align-items:center}
 .keys button:focus-visible{outline:3px solid var(--lilac)}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(23,12,38,.7);display:grid;place-items:center;padding:16px}
@@ -381,24 +380,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:default}
 .lb .dlg-x{position:fixed;top:12px;right:12px;background:#fff;color:#2e1a49}
 
-/* galerie combinée : avant/après + images défilantes */
-.combo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:stretch}
-.combo .ba{max-width:none;margin:0}
-.combo .ba-wrap{margin:0}
-.reel{position:relative;overflow:hidden;border-radius:14px;min-height:300px}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none}
-.reel::before{top:0;background:linear-gradient(var(--panel),transparent)}
-.reel::after{bottom:0;background:linear-gradient(transparent,var(--panel))}
-.reel-track{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;gap:12px;padding-bottom:12px;animation:reelup 38s linear infinite}
-.reel:hover .reel-track,.reel:focus-within .reel-track{animation-play-state:paused}
-@keyframes reelup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.reel .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
-.reel .zoom{position:relative}
-.reel .zoom em{position:absolute;left:8px;right:8px;bottom:8px;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:#fff;background:rgba(46,26,73,.8);padding:4px 8px;border-radius:8px;opacity:0;transition:opacity .2s}
-.reel .zoom:hover em,.reel .zoom:focus-visible em{opacity:1}
-@media (prefers-reduced-motion:reduce){.reel{overflow-y:auto}.reel-track{position:static}.reel-track{animation:none}}
-@media (max-width:760px){.combo{grid-template-columns:1fr}.reel{min-height:0;overflow-x:auto}.reel-track{position:static;flex-direction:row;animation:none}.reel .zoom{flex:0 0 70%}.reel::before,.reel::after{display:none}.reel .zoom[aria-hidden=true]{display:none}}
-
 .ba-zoom{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font-size:20px;cursor:zoom-in;display:grid;place-items:center}
 .ba-zoom:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
 .ba.big{position:fixed;z-index:66;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,calc(88vh*4/3));max-width:none;margin:0}
@@ -431,6 +412,47 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 
 .eq-ctl button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(46,26,73,.85);color:#fff;font:700 18px/1 Inter,sans-serif;cursor:pointer}
 .eq-ctl button:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+
+/* galerie : 2 avant/après + bande défilante */
+#galB{margin-top:18px}
+.ba2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ba2 figure{margin:0}
+.ba2 figcaption{font:700 20px/1.2 "Barlow Condensed",sans-serif;color:#432666;margin-bottom:8px}
+.ba2 .ba{max-width:none;margin:0}
+.hreel{position:relative;overflow:hidden;margin-top:20px;border-radius:14px}
+.hreel::before,.hreel::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.hreel::before{left:0;background:linear-gradient(90deg,var(--panel),transparent)}
+.hreel::after{right:0;background:linear-gradient(270deg,var(--panel),transparent)}
+.hreel-track{display:flex;gap:12px;width:max-content;animation:reelright 40s linear infinite}
+.hreel:hover .hreel-track,.hreel:focus-within .hreel-track{animation-play-state:paused}
+@keyframes reelright{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.hreel .zoom{flex:0 0 auto;width:clamp(220px,26vw,330px);position:relative;border:0;padding:0;background:none;cursor:zoom-in;margin-right:0}
+.hreel .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.hreel .zoom em{position:absolute;left:8px;right:8px;bottom:8px;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:#fff;background:rgba(46,26,73,.8);padding:4px 8px;border-radius:8px;opacity:0;transition:opacity .2s;text-align:left}
+.hreel .zoom:hover em,.hreel .zoom:focus-visible em{opacity:1}
+@media (prefers-reduced-motion:reduce){.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom[aria-hidden=true]{display:none}}
+@media (max-width:760px){.ba2{grid-template-columns:minmax(0,1fr)}.hreel{overflow-x:auto}.hreel-track{animation:none}.hreel .zoom{width:70vw}.hreel .zoom[aria-hidden=true]{display:none}.hreel::before,.hreel::after{display:none}}
+
+/* caractéristiques techniques en 2 colonnes */
+#detail .spec-t{font-size:26px;margin:clamp(28px,4vw,44px) 0 12px;color:#432666}
+.specg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sc:hover,.sc.on{border-color:#432666;box-shadow:0 6px 18px rgba(46,26,73,.10)}
+.sc:focus-visible{outline:3px solid #d9c8f5;outline-offset:2px}
+.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sc-h i{flex:0 0 32px;height:32px;border-radius:50%;background:#432666;color:#fff;font:700 15px/32px Inter,sans-serif;text-align:center;font-style:normal}
+.sc-h b{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:#2e1a49}
+.sc dl{margin:0}
+.sc dl div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sc dt{font-weight:600}
+.sc dd{margin:0;color:var(--soft)}
+.sc.you{background:#432666;border-color:#432666}
+.sc.you .sc-h i{background:#fff;color:#432666}
+.sc.you .sc-h b,.sc.you dt{color:#fff}
+.sc.you dd{color:#d9c8f5}
+.sc.you dl div{border-top-color:rgba(255,255,255,.2)}
+@media(max-width:760px){.specg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sc dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body class="dtB">
@@ -562,23 +584,13 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
 <section class="band gal-band" id="visuels">
   <div class="in">
     <h2>Le terrain en images</h2>
-    <p class="lead" style="margin:0">À gauche, faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet. À droite, cliquez sur une image pour l'agrandir.</p>
-    <div class="combo">
-      <div id="comboBA">
-    <div class="ba-wrap">
-      <h3 hidden>Avant, après</h3>
-      <p hidden>Faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet.</p>
-      <div class="ba" id="ba">
-        <img src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house">
-        <div class="ba-before" id="babefore"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house"></div>
-        <span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span>
-        <div class="ba-bar" id="babar"><i></i></div>
-        <button type="button" class="ba-zoom" id="bazoom" aria-label="Agrandir l'avant/après">⤢</button>
-        <input type="range" id="barange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+    <p class="lead" style="margin:0">Sur chaque vue, faites glisser le curseur pour comparer l'emplacement aujourd'hui et le projet. En dessous, cliquez sur une image pour l'agrandir.</p>
+    <div id="galB">
+      <div class="ba2">
+        <figure><figcaption>Devant le club-house</figcaption><div class="ba"><img class="ba-after" src="img/visuel1.jpg" alt="Photomontage du projet de terrain devant le club-house"><div class="ba-before"><img src="img/avant.jpg" alt="L'emplacement aujourd'hui : l'ancien court en terre battue, grillagé, devant le club-house" loading="lazy"></div><span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span><div class="ba-bar"><i></i></div><button type="button" class="ba-zoom" aria-label="Agrandir l'avant/après">⤢</button><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></figure>
+        <figure><figcaption>Le long du chemin</figcaption><div class="ba"><img class="ba-after" src="img/visuel2.jpg" alt="Photomontage du projet de terrain le long du chemin, avec ses mâts d'éclairage"><div class="ba-before"><img src="img/avant2.jpg" alt="L'emplacement aujourd'hui vu depuis le chemin : l'ancien court en terre battue, grillagé" loading="lazy"></div><span class="ba-l">Aujourd'hui</span><span class="ba-r">Le projet</span><div class="ba-bar"><i></i></div><button type="button" class="ba-zoom" aria-label="Agrandir l'avant/après">⤢</button><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></figure>
       </div>
-    </div>
-      </div>
-      <div class="reel" id="reel" aria-label="Images du projet"><div class="reel-track" id="reelTrack"></div></div>
+      <div class="hreel" aria-label="Autres images du projet"><div class="hreel-track" id="hreelTrack"></div></div>
     </div>
   </div>
 </section>
@@ -598,8 +610,17 @@ body.dtB .rig-card:not([hidden]){display:block;position:absolute;left:14px;botto
       <div class="eq-ctl rig-ctl"><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="home" aria-label="Revenir à la vue d'ensemble">⟲</button></div>
       <div class="rig-card" id="rigcard" hidden><button type="button" class="rig-x" id="rigx" aria-label="Fermer">×</button><b id="rigt"></b><p id="rigp"></p><a class="btn a" id="riga" href="#partenaires" hidden>Devenir partenaire</a></div>
     </figure>
-    <p class="hint rig-hint">Cliquez sur un numéro : la caméra vous emmène sur l'élément. Faites glisser la maquette pour tourner autour du terrain (clic droit ou deux doigts pour vous déplacer, Ctrl + molette ou +/− pour zoomer).</p>
+    <p class="hint rig-hint">Cliquez sur un numéro ou sur une fiche ci-dessous : la caméra vous emmène sur l'élément. Faites glisser la maquette pour tourner autour du terrain (clic droit ou deux doigts pour vous déplacer, Ctrl + molette ou +/− pour zoomer).</p>
     <ol class="keys" id="keys"></ol>
+    <h3 class="spec-t">Caractéristiques techniques</h3>
+    <div class="specg" aria-label="Caractéristiques techniques">
+      <button type="button" class="sc" data-i="0"><span class="sc-h"><i>1</i><b>Gazon synthétique</b></span><dl><div><dt>Surface</dt><dd>30 × 18 m, soit 540 m² de jeu</dd></div><div><dt>Gazon</dt><dd>Eurofield PUR S35, fibres de 35 mm lestées de sable</dd></div><div><dt>Sous-couche</dt><dd>Trocellen 12 mm (normes EN 15330 et NF P90-112)</dd></div><div><dt>Tracés</dt><dd>Ligne médiane, point central et surfaces de but</dd></div></dl></button>
+      <button type="button" class="sc" data-i="1"><span class="sc-h"><i>2</i><b>Structure et filets</b></span><dl><div><dt>Matériau</dt><dd>Acier galvanisé thermolaqué</dd></div><div><dt>Frontons</dt><dd>2 frontons de 6 m de haut, derrière les buts</dd></div><div><dt>Palissades</dt><dd>2 palissades de 30 m</dd></div><div><dt>Panneaux</dt><dd>Sandwich Monowall gris anthracite ou blanc, en partie basse</dd></div><div><dt>Filets</dt><dd>Sans nœuds, mailles de 120 mm, en rehausse tout autour</dd></div></dl></button>
+      <button type="button" class="sc" data-i="2"><span class="sc-h"><i>3</i><b>6 mâts LED</b></span><dl><div><dt>Mâts</dt><dd>6 mâts bipodes de 6,30 m</dd></div><div><dt>Projecteurs</dt><dd>LED Speqtris, éclairage asymétrique</dd></div><div><dt>Rendement</dt><dd>150 lumens par watt</dd></div><div><dt>Durée de vie</dt><dd>76 000 heures</dd></div></dl></button>
+      <button type="button" class="sc" data-i="3"><span class="sc-h"><i>4</i><b>2 buts</b></span><dl><div><dt>Dimensions</dt><dd>4 × 2 m</dd></div><div><dt>Matériau</dt><dd>Acier galvanisé thermolaqué blanc</dd></div><div><dt>Finition</dt><dd>Arceaux renforcés, filets de fond noirs</dd></div><div><dt>Pose</dt><dd>Intégrés aux frontons</dd></div></dl></button>
+      <button type="button" class="sc" data-i="4"><span class="sc-h"><i>5</i><b>Porte d'accès</b></span><dl><div><dt>Dimensions</dt><dd>1,5 m de large × 2 m de haut</dd></div><div><dt>Partie basse</dt><dd>Panneau plein, comme le reste du terrain</dd></div><div><dt>Partie haute</dt><dd>Treillis soudé en acier galvanisé</dd></div><div><dt>Usage</dt><dd>Accès technique et accès PMR, ouverture vers l'extérieur</dd></div></dl></button>
+      <button type="button" class="sc you" data-i="5"><span class="sc-h"><i>6</i><b>Votre marque ici</b></span><dl><div><dt>Emplacements</dt><dd>Palissades de 30 m et frontons de 18 m</dd></div><div><dt>Visibilité</dt><dd>À chaque match et chaque entraînement</dd></div><div><dt>Offres</dt><dd>Voir le plan des emplacements plus bas</dd></div></dl></button>
+    </div>
   </div>
 </section>
 
@@ -767,21 +788,18 @@ const home=()=>{pinEls.forEach(b=>b.classList.remove('on'));rigEl.classList.remo
 document.getElementById('rigx').onclick=home;
 rigEl.querySelectorAll('.rig-ctl button').forEach(b=>b.onclick=()=>get().then(()=>{const z=b.dataset.z;if(z==='in')R.zoomIn();else if(z==='out')R.zoomOut();else home()}));
 document.querySelectorAll('#rig .pin,#keys button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+const scs=[...document.querySelectorAll('.specg .sc')];scs.forEach(b=>b.onclick=()=>{scs.forEach(x=>x.classList.toggle('on',x===b));const r=rigEl.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)rigEl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});go(+b.dataset.i)});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();get().catch(()=>{})}},{rootMargin:'600px 0px'});io.observe(rigEl)}else get().catch(()=>{});
 addEventListener('resize',()=>place());})();
 
 
-/* avant / après */
-const br=document.getElementById('barange');
-const setBA=v=>{document.getElementById('babefore').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.getElementById('babar').style.left=v+'%'};
-br.oninput=()=>setBA(+br.value);setBA(50);
-/* avant/après en grand */
-(()=>{const ba=document.getElementById('ba'),bz=document.getElementById('bazoom');let bd=null;
-const close=()=>{ba.classList.remove('big');bd&&bd.remove();bd=null;bz.textContent='⤢';bz.setAttribute('aria-label',"Agrandir l'avant/après")};
-bz.onclick=()=>{if(bd){close();return}bd=document.createElement('div');bd.className='ba-bd';bd.onclick=close;document.body.appendChild(bd);ba.classList.add('big');bz.textContent='×';bz.setAttribute('aria-label','Fermer')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bd)close()});})();
-
-
+/* avant / après (toutes les vues) */
+const initBA=ba=>{const r=ba.querySelector('input'),bf=ba.querySelector('.ba-before'),bar=ba.querySelector('.ba-bar'),bz=ba.querySelector('.ba-zoom');
+ const set=v=>{bf.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+'%'};r.oninput=()=>set(+r.value);set(+r.value);ba._set=v=>{r.value=v;set(v)};
+ let bd=null;const close=()=>{ba.classList.remove('big');bd&&bd.remove();bd=null;bz.textContent='⤢';bz.setAttribute('aria-label',"Agrandir l'avant/après")};
+ bz.onclick=()=>{if(bd){close();return}bd=document.createElement('div');bd.className='ba-bd';bd.onclick=close;document.body.appendChild(bd);ba.classList.add('big');bz.textContent='×';bz.setAttribute('aria-label','Fermer')};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bd)close()})};
+document.querySelectorAll('.ba').forEach(initBA);
 /* collecte : mettre à jour ces deux montants */
 const COLLECTE=32000, OBJECTIF=94760;
 document.getElementById('gobj').textContent=OBJECTIF.toLocaleString('fr-FR')+' €';
@@ -804,11 +822,11 @@ document.getElementById('lbx').onclick=lbClose;
 lb.addEventListener('click',e=>{if(e.target!==lbi)lbClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbClose()});
 
-/* galerie défilante */
-(()=>{const rt=document.getElementById('reelTrack');
-const one=imgs.map(([f,c])=>`<button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"><em>${c}</em></button>`).join('');
-rt.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
-rt.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});})();
+/* galerie défilante (gauche → droite) */
+(()=>{const ht=document.getElementById('hreelTrack');
+const two=imgs.filter(([f])=>!/^visuel/.test(f)).map(([f,c])=>`<button type="button" class="zoom" data-src="img/${f}.jpg" aria-label="Agrandir : ${c}"><img loading="lazy" src="img/${f}.jpg" alt="${c}"><em>${c}</em></button>`).join('');
+ht.innerHTML=two+two.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+ht.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{lbF=b;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.hidden=false;document.getElementById('lbx').focus()});})();
 
 
 const offers=[
